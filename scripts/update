@@ -2096,6 +2096,15 @@ def update-t3code-nightly [packages_dir: string, dry_run: bool] {
   update-t3code-track $packages_dir "t3code-nightly" "nightly" $dry_run
 }
 
+# The desktop bundle releases alongside the CLI but ships as a per-architecture
+# zip, so it tracks the same nightly tag with a single hash.
+def update-t3code-app-nightly [packages_dir: string, dry_run: bool] {
+  let tag = (t3code-latest-tag "nightly")
+  let latest_version = ($tag | str replace --regex '^v' '')
+  let url = $"https://github.com/pingdotgg/t3code/releases/download/($tag)/T3-Code-($latest_version)-arm64.zip"
+  update-versioned-single-hash "t3code-app-nightly" $"($packages_dir)/t3code-app-nightly/package.nix" $latest_version $url $dry_run
+}
+
 def update-dylint [packages_dir: string, dry_run: bool] {
   let tag = (github-latest-tag "trailofbits" "dylint")
   let latest_version = ($tag | str replace --regex '^v' '')
@@ -2324,6 +2333,7 @@ def main [
     { name: "swift-format", run: {|| update-prebuilt-swift-format $packages_dir $dry_run } }
     { name: "t3code", run: {|| update-t3code $packages_dir $dry_run } }
     { name: "t3code-nightly", run: {|| update-t3code-nightly $packages_dir $dry_run } }
+    { name: "t3code-app-nightly", run: {|| update-t3code-app-nightly $packages_dir $dry_run } }
     { name: "wait-for-them", run: {|| update-rust-wait-for-them $root $packages_dir $dry_run } }
     { name: "zed", run: {|| update-zed $packages_dir $dry_run } }
     { name: "zed-preview", run: {|| update-zed-preview $packages_dir $dry_run } }
