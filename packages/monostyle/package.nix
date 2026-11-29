@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "0.3.28";
+  version = "0.3.29";
 
   # Upstream Linux binaries are statically linked against musl; the Rust
   # target triple is standard everywhere else.
@@ -16,10 +16,10 @@ let
       stdenv.hostPlatform.rust.rustcTarget;
 
   hashes = {
-    "aarch64-apple-darwin" = "sha256-3bAp3YyE3nzYXsELMXInbNpbUuSPCXYuo35RajJ0fXg=";
-    "x86_64-apple-darwin" = "sha256-QjaRcgKI6qp5L0OZwRkJ36PdSC3HTIoCffVzyRR7eBk=";
-    "aarch64-unknown-linux-musl" = "sha256-GoRIVpuBq8njyRYnE8QxuiMENa/gndY+E+pbRzZYDuo=";
-    "x86_64-unknown-linux-musl" = "sha256-fIY61lQBH6Gk0oDJJ4y/RRd7ANh52WZ9newqxCaBI+Q=";
+    "aarch64-apple-darwin" = "sha256-4Zk9ISsx0WMtE6ZnTIBWF7K9PVBRma3ijkjQLzZjeR4=";
+    "x86_64-apple-darwin" = "sha256-R8YSrcpuZ0wGi/K0Jc1wwjmG1xCNPcNbTn8Hn3vqdK8=";
+    "aarch64-unknown-linux-musl" = "sha256-qJAYquOgXnJDCpbtM2GBc9EVpv2wnD0PJGpS9Uede6w=";
+    "x86_64-unknown-linux-musl" = "sha256-0n8Dwpgc/u8iX4Zxlhhq+Lt71gRe5I3zyD8wmShAmK8=";
   };
 in
 stdenv.mkDerivation {
