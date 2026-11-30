@@ -7,15 +7,17 @@
 }:
 
 let
-  version = "0.5.0";
+  version = "0.5.2";
 
   # Rust target triple for the host platform, e.g. aarch64-apple-darwin.
   platformSuffix = stdenv.hostPlatform.rust.rustcTarget;
 
+  # Official release binaries, built from stable Rust and attested by the
+  # upstream publish workflow (RUSTSEC-2026-0620 mitigation).
   hashes = {
-    "aarch64-apple-darwin" = "sha256-50DbXJLO/0FRhCBc+dAfo4vmu2ypl98shdLpLkptzCc=";
-    "aarch64-unknown-linux-gnu" = "sha256-ylJmRyR9sbQpDhREJAfoD1X7YExc5lyzzG8hyb898dE=";
-    "x86_64-unknown-linux-gnu" = "sha256-MQLo9sy/YbnocK45a2Bjqc2W2Vrx02zC1/w5AXsSs7g=";
+    "aarch64-apple-darwin" = "sha256-J46TxLDziZ8X2h1UA4KDHSmBodFl4U3hNPARf+/3WQs=";
+    "aarch64-unknown-linux-gnu" = "sha256-V4wqrtZghKoKqjN7Ikl1QQGpWgLJoqYaQUTsR5FQOqs=";
+    "x86_64-unknown-linux-gnu" = "sha256-q8GM40KLUm64QddDgOuFK4rSgJoEMrSYOKI5z4Sny0A=";
   };
 in
 stdenv.mkDerivation {
@@ -23,7 +25,7 @@ stdenv.mkDerivation {
   inherit version;
 
   src = fetchurl {
-    url = "https://github.com/ifiokjr/nixpkgs/releases/download/prebuilt/monosecret/${version}/monosecret-${platformSuffix}.tar.gz";
+    url = "https://github.com/ifiokjr/monosecret/releases/download/v${version}/monosecret-${platformSuffix}-v${version}.tar.gz";
     hash = hashes.${platformSuffix} or (throw "monosecret: no prebuilt for ${platformSuffix}");
   };
 
