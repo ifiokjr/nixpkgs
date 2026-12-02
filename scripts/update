@@ -5,7 +5,7 @@
 # - Flake inputs (nix flake update → flake.lock)
 # - Prebuilt packages built by this repo's CI (ccase, cargo-clean-all, swift-format, etc.)
 # - Versioned GitHub release packages (agave, codex-cli, deno, godot, kani, mbx, mdt, monochange, ollama, sbpf-linker, solana-verify, surfpool, zed, etc.)
-# - Versioned vendor-manifest packages (rive-cli)
+# - Versioned vendor-manifest packages (antigravity-cli, rive-cli)
 # - Homebrew-cask versioned packages (gpg-suite, nordvpn, zoom)
 # - Rolling URL packages (steam)
 # - Rust packages built from source (cargo-clean-all, cargo-interactive-update, dylint, knope, pina)
@@ -146,6 +146,21 @@ def replace-block-hash [content: string, key: string, new_hash: string] {
 
   let pattern = ('(?s)("' + $key + '" = \{.*?hash = ")([^"]*)(".*?\})')
   $content | str replace --regex $pattern $"${1}($new_hash)${3}"
+}
+
+def parse-block-url [content: string, key: string] {
+  let re = ('(?s)"' + $key + '" = \{.*?url = "([^"]*)"')
+  parse-capture $content $re
+}
+
+def replace-block-url [content: string, key: string, new_url: string] {
+  let current = (parse-block-url $content $key)
+  if ($current | is-empty) {
+    fail $"Could not parse block url for key \"($key)\""
+  }
+
+  let pattern = ('(?s)("' + $key + '" = \{.*?url = ")([^"]*)(".*?\})')
+  $content | str replace --regex $pattern $"${1}($new_url)${3}"
 }
 
 def set-src-hash [content: string, new_hash: string] {
@@ -2215,6 +2230,75 @@ def rive-latest-version [] {
   $version
 }
 
+def update-antigravity-cli [packages_dir: string, dry_run: bool] {
+  let file = $"($packages_dir)/antigravity-cli/package.nix"
+  if not ($file | path exists) {
+    fail $"missing file: ($file)"
+  }
+
+  let manifest_base = "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests"
+  let platforms = ["darwin_arm64" "linux_amd64_musl" "linux_arm64_musl"]
+
+  mut manifests = []
+  for platform in $platforms {
+    let data = (try {
+      http get $"($manifest_base)/($platform).json"
+    } catch {
+      fail $"Failed to fetch Antigravity CLI manifest for ($platform)"
+    })
+    let version = ($data | get -o version | default "")
+    let url = ($data | get -o url | default "")
+    let sha512 = ($data | get -o sha512 | default "")
+    if ($version | is-empty) or ($url | is-empty) or ($sha512 | is-empty) {
+      fail $"Incomplete Antigravity CLI manifest for ($platform)"
+    }
+    $manifests = ($manifests | append {
+      key: $platform
+      version: $version
+      url: $url
+      sha512: $sha512
+    })
+  }
+
+  let latest_version = ($manifests | first | get version)
+  for m in $manifests {
+    if $m.version != $latest_version {
+      fail $"Antigravity CLI manifest version mismatch: ($m.key) is ($m.version), expected ($latest_version)"
+    }
+  }
+
+  let content = (open $file --raw)
+  let current_version = (parse-capture $content 'version = "([^"]+)"')
+  if ($current_version | is-empty) {
+    fail "could not parse version for antigravity-cli"
+  }
+
+  if $current_version == $latest_version {
+    log-ok "antigravity-cli" $"up to date \(v($current_version)\)"
+    return false
+  }
+
+  log-update "antigravity-cli" $"v($current_version) → v($latest_version)"
+  if $dry_run {
+    return true
+  }
+
+  mut updated = (replace-version $content $latest_version)
+  for m in $manifests {
+    log-sub $"converting sha512 for ($m.key)..."
+    let sri = (^nix hash convert --hash-algo sha512 --from base16 --to sri $m.sha512 | str trim)
+    if ($sri | is-empty) {
+      fail $"Failed to convert sha512 to SRI for ($m.key)"
+    }
+    $updated = (replace-block-url $updated $m.key $m.url)
+    $updated = (replace-block-hash $updated $m.key $sri)
+  }
+
+  $updated | save -f $file
+  log-ok "antigravity-cli" "updated"
+  true
+}
+
 def update-rive-cli [packages_dir: string, dry_run: bool] {
   let latest_version = (rive-latest-version)
   let file = $"($packages_dir)/rive-cli/package.nix"
@@ -2348,6 +2432,7 @@ def main [
     { name: "agave-4_4", run: {|| update-agave-track $packages_dir "agave-4_4" "4.4" $dry_run } }
     # Upstream fetch: 4.5 releases are not in the mirror asset set.
     { name: "agave-4_5", run: {|| update-agave-track $packages_dir "agave-4_5" "4.5" $dry_run false } }
+    { name: "antigravity-cli", run: {|| update-antigravity-cli $packages_dir $dry_run } }
     { name: "cargo-clean-all", run: {|| update-prebuilt-cargo-clean-all $packages_dir $dry_run } }
     { name: "cargo-interactive-update", run: {|| update-prebuilt-cargo-interactive $packages_dir $dry_run } }
     { name: "codex-cli", run: {|| update-codex $packages_dir $dry_run } }

@@ -25,6 +25,7 @@ Additional Nix packages not yet available in [nixpkgs](https://github.com/NixOS/
 | [agave-2_2](#agave)                                                                                  | <!-- {~v_agave_2_2:"{{ v.agave_2_2 }}"} -->2.2.20<!-- {/v_agave_2_2} -->                                             | linux (x64), macos         | Agave pinned to the latest 2.2.x release                                                |
 | [agave-2_0](#agave)                                                                                  | <!-- {~v_agave_2_0:"{{ v.agave_2_0 }}"} -->2.0.25<!-- {/v_agave_2_0} -->                                             | linux (x64), macos         | Agave pinned to the latest 2.0.x release                                                |
 | [agave-2_1](#agave)                                                                                  | <!-- {~v_agave_2_1:"{{ v.agave_2_1 }}"} -->2.1.21<!-- {/v_agave_2_1} -->                                             | linux (x64), macos         | Agave pinned to the latest 2.1.x release                                                |
+| [antigravity-cli](#antigravity-cli), [agy](#antigravity-cli)                                         | <!-- {~v_antigravity_cli:"{{ v.antigravity_cli }}"} -->1.5.22<!-- {/v_antigravity_cli} -->                           | linux, macos               | Google Antigravity CLI (agy) - AI coding assistant for the terminal                     |
 | [cargo-clean-all](#cargo-clean-all)                                                                  | <!-- {~v_cargo_clean_all:"{{ v.cargo_clean_all }}"} -->0.6.6<!-- {/v_cargo_clean_all} -->                            | linux, macos               | Recursively clean Cargo projects in a directory that match selected criteria            |
 | [cargo-interactive-update](#cargo-interactive-update)                                                | <!-- {~v_cargo_interactive_update:"{{ v.cargo_interactive_update }}"} -->0.6.2<!-- {/v_cargo_interactive_update} --> | linux, macos               | A cargo extension to update direct dependencies interactively                           |
 | [codex-cli](#codex-cli)                                                                              | <!-- {~v_codex_cli:"{{ v.codex_cli }}"} -->0.173.0<!-- {/v_codex_cli} -->                                            | linux, macos               | OpenAI Codex CLI - AI coding assistant for the terminal                                 |
@@ -359,6 +360,14 @@ nix run github:ifiokjr/nixpkgs#agave-2_1 -- --version
 ```
 
 `agave-4_5` is v4.5.0-rc.1, the newest 4.5 release Anza has published. There is no stable 4.5.0 yet. That release no longer includes an Intel macOS tarball or `cargo-build-sbf` (install that tool from [anza-xyz/cargo-build-sbf](https://github.com/anza-xyz/cargo-build-sbf)), so this track does not bundle platform-tools and is not published to the release mirror.
+
+### antigravity-cli
+
+Google Antigravity CLI (`agy`) for AI-assisted coding directly from the terminal. Pre-built native binary fetched from Google's official release manifests (matching `https://antigravity.google/cli/install.sh`).
+
+- **Binary:** `agy`
+- **License:** Unfree
+- **Homepage:** <https://antigravity.google/docs/cli/reference>
 
 ### cargo-clean-all
 
