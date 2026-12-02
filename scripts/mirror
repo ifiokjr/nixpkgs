@@ -168,7 +168,23 @@ def resolve-version [source: record] {
 	# every required asset (mirrors the updater's asset-checked resolution).
 	# Release lists are paginated newest-first and long-lived repos (agave)
 	# span several pages, so walk pages until every prefix has a match.
-	let prefixes = ($source | get -o trackPrefixes | default [$source.tagTemplate | str replace "{version}" ""])
+	let from_pkgs = ($source | get -o trackPrefixesFromPackages | default null)
+	let prefixes = if $from_pkgs != null {
+		let derived = (glob $from_pkgs.glob
+		| each {|file|
+			let dir = ($file | path dirname | path basename)
+			let track = ($dir | str replace $from_pkgs.stripPrefix "" | str replace --all "_" ".")
+			$"($from_pkgs.prefix)($track)."
+		}
+		| sort
+		| uniq)
+		if ($derived | is-empty) {
+			fail $"no package tracks matched ($from_pkgs.glob) for ($source.name)"
+		}
+		$derived
+	} else {
+		$source | get -o trackPrefixes | default [$source.tagTemplate | str replace "{version}" ""]
+	}
 	# Match the updater's semantics per source: agave's track resolution
 	# allows prerelease-flagged releases (only drafts are excluded), so the
 	# mirror must mirror the same versions the updater pins.
@@ -291,6 +307,17 @@ def upstream-checksums [source: record, tag: string, stage: string] {
 	}
 }
 
+def resolve-release-assets [source: record, tag: string] {
+	let optional = ($source | get -o optionalAssets | default [])
+	if ($optional | is-empty) or ($source.kind != "github-release") {
+		return $source.assets
+	}
+	let release = (github-api-get $"https://api.github.com/repos/($source.repo)/releases/tags/($tag)")
+	let available = ($release.assets | get -o name | default [])
+	let present_optional = ($optional | where {|asset| $available | any {|n| $n == $asset} })
+	$source.assets | append $present_optional
+}
+
 # --prepare: resolve the version, skip when already mirrored, download every
 # asset into the staging dir, verify, and record a summary for --publish.
 def prepare-source [source: record, dry_run: bool] {
@@ -306,9 +333,10 @@ def prepare-source [source: record, dry_run: bool] {
 			continue
 		}
 
+		let assets = (resolve-release-assets $source $tag)
 		log-update $source.name $"mirroring ($tag) → ($mtag)"
 		if $dry_run {
-			for asset in $source.assets {
+			for asset in $assets {
 				log-sub $"would download ($asset)"
 			}
 			continue
@@ -317,7 +345,7 @@ def prepare-source [source: record, dry_run: bool] {
 		mkdir $stage
 		let checksums = (upstream-checksums $source $tag $stage)
 		mut results = []
-		for asset in $source.assets {
+		for asset in $assets {
 			log-sub $"downloading ($asset)"
 			let path = ($stage | path join $asset)
 			download (upstream-asset-url $source $version $asset) $path
