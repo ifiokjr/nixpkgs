@@ -48,6 +48,8 @@
         agave_4 = self.agave-4_5;
         agave = self.agave-4_5;
         solana = self.agave;
+        antigravity-cli = pkgs.callPackage ./packages/antigravity-cli/package.nix { };
+        agy = self.antigravity-cli;
         cargo-clean-all = pkgs.callPackage ./packages/cargo-clean-all/package.nix { };
         cargo-interactive-update = pkgs.callPackage ./packages/cargo-interactive-update/package.nix { };
         ccase = pkgs.callPackage ./packages/ccase/package.nix { };
