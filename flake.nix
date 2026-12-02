@@ -43,9 +43,13 @@
         agave-4_3 = pkgs.callPackage ./packages/agave-4_3/package.nix { };
         agave-4_4 = pkgs.callPackage ./packages/agave-4_4/package.nix { };
         agave-4_5 = pkgs.callPackage ./packages/agave-4_5/package.nix { };
+        agave-5_0 = pkgs.callPackage ./packages/agave-5_0/package.nix { };
         # Newest 4.x track. Tracks stay addressable as agave-<major>_<minor>
         # (agave-4_5); agave_4 is the major alias and follows that track.
+        # 5.x is opt-in only via agave-5_0 / agave-5 / agave_5.
         agave_4 = self.agave-4_5;
+        agave-5 = self.agave-5_0;
+        agave_5 = self.agave-5_0;
         agave = self.agave-4_5;
         solana = self.agave;
         antigravity-cli = pkgs.callPackage ./packages/antigravity-cli/package.nix { };

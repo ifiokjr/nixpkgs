@@ -2430,8 +2430,8 @@ def main [
     { name: "agave-4_2", run: {|| update-agave-track $packages_dir "agave-4_2" "4.2" $dry_run } }
     { name: "agave-4_3", run: {|| update-agave-track $packages_dir "agave-4_3" "4.3" $dry_run } }
     { name: "agave-4_4", run: {|| update-agave-track $packages_dir "agave-4_4" "4.4" $dry_run } }
-    # Upstream fetch: 4.5 releases are not in the mirror asset set.
-    { name: "agave-4_5", run: {|| update-agave-track $packages_dir "agave-4_5" "4.5" $dry_run false } }
+    { name: "agave-4_5", run: {|| update-agave-track $packages_dir "agave-4_5" "4.5" $dry_run } }
+    { name: "agave-5_0", run: {|| update-agave-track $packages_dir "agave-5_0" "5.0" $dry_run } }
     { name: "antigravity-cli", run: {|| update-antigravity-cli $packages_dir $dry_run } }
     { name: "cargo-clean-all", run: {|| update-prebuilt-cargo-clean-all $packages_dir $dry_run } }
     { name: "cargo-interactive-update", run: {|| update-prebuilt-cargo-interactive $packages_dir $dry_run } }
