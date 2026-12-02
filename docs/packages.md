@@ -8,7 +8,7 @@ This flake exposes packages through both `packages.${system}` and `overlays.defa
 
 | Package                                                  | Version                      | Platforms                                   | Description                                                                          |
 | -------------------------------------------------------- | ---------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------ |
-| agave, agave-4_4, solana                                 | 4.4.2                        | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
+| agave, agave-4_5, agave_4, solana                        | 4.5.0-rc.1                   | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
 | agave-2_0                                                | 2.0.25                       | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
 | agave-2_1                                                | 2.1.21                       | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
 | agave-2_2                                                | 2.2.20                       | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
@@ -19,6 +19,7 @@ This flake exposes packages through both `packages.${system}` and `overlays.defa
 | agave-4_1                                                | 4.1.2                        | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
 | agave-4_2                                                | 4.2.2                        | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
 | agave-4_3                                                | 4.3.2                        | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
+| agave-4_4                                                | 4.4.2                        | aarch64-darwin, x86_64-linux                | Solana validator client and CLI toolchain by Anza                                    |
 | all                                                      |                              |                                             |                                                                                      |
 | cargo-clean-all                                          | 0.6.6                        | aarch64-darwin, aarch64-linux, x86_64-linux | Recursively clean all Cargo projects in a directory that match the selected criteria |
 | cargo-interactive-update                                 | 0.6.2                        | aarch64-darwin, aarch64-linux, x86_64-linux | A cargo extension to update direct dependencies interactively                        |
