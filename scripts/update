@@ -867,6 +867,44 @@ def agave-required-assets [] {
   ]
 }
 
+# Release-tarball platforms pinned in this package's `hashes` block. 4.5+
+# no longer ships x86_64-apple-darwin, so a track that omits that key must
+# not wait on an asset Anza will never upload (and must not fall back to an
+# older tag that still has it). Tracks that still pin every platform keep
+# the historical three-asset requirement.
+def agave-release-hash-keys [file: string] {
+  let fallback = [
+    "aarch64-apple-darwin"
+    "x86_64-apple-darwin"
+    "x86_64-unknown-linux-gnu"
+  ]
+  let content = (open $file --raw)
+  # The marker is the release `hashes` attr, not `platformToolsHashes`.
+  let marker = "\n  hashes = {"
+  let start = ($content | str index-of $marker)
+  if $start < 0 {
+    return $fallback
+  }
+  # Keep the start index in its own variable: `str substring (expr)..` is
+  # parsed as an int argument, not a range, on nushell 0.112 and 0.117.
+  let from = ($start + ($marker | str length) - 1)
+  let rest = ($content | str substring $from..)
+  let end = ($rest | str index-of "\n  };")
+  if $end < 0 {
+    return $fallback
+  }
+  let block = ($rest | str substring ..<$end)
+  let rows = (try { $block | parse --regex '"([^"]+)" = "sha256-' } catch { [] })
+  if ($rows | is-empty) {
+    return $fallback
+  }
+  $rows | get capture0
+}
+
+def agave-assets-for-keys [keys: list<string>] {
+  $keys | each {|key| $"solana-release-($key).tar.bz2" }
+}
+
 def update-agave-package [
   packages_dir: string
   package_name: string
@@ -890,11 +928,15 @@ def update-agave-package [
   } else {
     $base
   }
-  let entries = [
-    { key: "aarch64-apple-darwin", url: $"($url_base)/solana-release-aarch64-apple-darwin.tar.bz2" }
-    { key: "x86_64-apple-darwin", url: $"($url_base)/solana-release-x86_64-apple-darwin.tar.bz2" }
-    { key: "x86_64-unknown-linux-gnu", url: $"($url_base)/solana-release-x86_64-unknown-linux-gnu.tar.bz2" }
-  ]
+  let keys = (agave-release-hash-keys $file)
+  let entries = (
+    [
+      { key: "aarch64-apple-darwin", url: $"($url_base)/solana-release-aarch64-apple-darwin.tar.bz2" }
+      { key: "x86_64-apple-darwin", url: $"($url_base)/solana-release-x86_64-apple-darwin.tar.bz2" }
+      { key: "x86_64-unknown-linux-gnu", url: $"($url_base)/solana-release-x86_64-unknown-linux-gnu.tar.bz2" }
+    ]
+    | where {|entry| $entry.key in $keys }
+  )
   update-versioned-keyed-hashes $package_name $file $latest_version $entries $dry_run
   update-agave-platform-tools $file $dry_run
 }
@@ -941,12 +983,22 @@ def update-agave-platform-tools [file: string, dry_run: bool] {
   true
 }
 
-def update-agave-track [packages_dir: string, package_name: string, version_prefix: string, dry_run: bool] {
+def update-agave-track [
+  packages_dir: string,
+  package_name: string,
+  version_prefix: string,
+  dry_run: bool,
+  # false for tracks the mirror cannot publish (4.5 dropped the Intel macOS
+  # tarball that mirror.json requires for every agave release).
+  mirror: bool = true,
+] {
+  let file = $"($packages_dir)/($package_name)/package.nix"
+  let required = (agave-assets-for-keys (agave-release-hash-keys $file))
   let latest_version = (
-    github-latest-release-tag-with-prefix "anza-xyz" "agave" $"v($version_prefix)." (agave-required-assets)
+    github-latest-release-tag-with-prefix "anza-xyz" "agave" $"v($version_prefix)." $required
     | str replace --regex '^v' ''
   )
-  update-agave-package $packages_dir $package_name $latest_version $dry_run
+  update-agave-package $packages_dir $package_name $latest_version $dry_run $mirror
 }
 
 def update-agave-beta-track [packages_dir: string, package_name: string, version_prefix: string, dry_run: bool] {
@@ -2294,6 +2346,8 @@ def main [
     { name: "agave-4_2", run: {|| update-agave-track $packages_dir "agave-4_2" "4.2" $dry_run } }
     { name: "agave-4_3", run: {|| update-agave-track $packages_dir "agave-4_3" "4.3" $dry_run } }
     { name: "agave-4_4", run: {|| update-agave-track $packages_dir "agave-4_4" "4.4" $dry_run } }
+    # Upstream fetch: 4.5 releases are not in the mirror asset set.
+    { name: "agave-4_5", run: {|| update-agave-track $packages_dir "agave-4_5" "4.5" $dry_run false } }
     { name: "cargo-clean-all", run: {|| update-prebuilt-cargo-clean-all $packages_dir $dry_run } }
     { name: "cargo-interactive-update", run: {|| update-prebuilt-cargo-interactive $packages_dir $dry_run } }
     { name: "codex-cli", run: {|| update-codex $packages_dir $dry_run } }

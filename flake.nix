@@ -42,7 +42,11 @@
         agave-4_2 = pkgs.callPackage ./packages/agave-4_2/package.nix { };
         agave-4_3 = pkgs.callPackage ./packages/agave-4_3/package.nix { };
         agave-4_4 = pkgs.callPackage ./packages/agave-4_4/package.nix { };
-        agave = self.agave-4_4;
+        agave-4_5 = pkgs.callPackage ./packages/agave-4_5/package.nix { };
+        # Newest 4.x track. Tracks stay addressable as agave-<major>_<minor>
+        # (agave-4_5); agave_4 is the major alias and follows that track.
+        agave_4 = self.agave-4_5;
+        agave = self.agave-4_5;
         solana = self.agave;
         cargo-clean-all = pkgs.callPackage ./packages/cargo-clean-all/package.nix { };
         cargo-interactive-update = pkgs.callPackage ./packages/cargo-interactive-update/package.nix { };
