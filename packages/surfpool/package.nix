@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "1.8.0";
+  version = "1.9.0";
 
   platformSuffix =
     {
@@ -17,9 +17,9 @@ let
     .${stdenv.hostPlatform.system} or (throw "Unsupported platform: ${stdenv.hostPlatform.system}");
 
   hashes = {
-    "darwin-arm64" = "sha256-xdXsgTPz90RvZDlppB0XK1BxQNC0lpZCaQONS89BCMM=";
-    "darwin-x64" = "sha256-ooS3DZLnBswZCmDXVn2ML31GLMAbDslJAqmb9mLccbI=";
-    "linux-x64" = "sha256-JDE3PK+URfHn+r+kwasZg4GHkSSEPSBnixbfd8ITn0Y=";
+    "darwin-arm64" = "sha256-te069wV302R+4W9NVg7t070rlvpaEJGNaF+rFCPYHhg=";
+    "darwin-x64" = "sha256-WwkaBz1bIJ9521MVQMUeZJ2iG0oV/74yHc33ahOAvdo=";
+    "linux-x64" = "sha256-SWqH++s2OsOFCLt6+/ZDWTogW4RC+PFd2byQCnLrjHY=";
   };
 in
 stdenv.mkDerivation {
