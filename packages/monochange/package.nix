@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "0.23.0";
+  version = "0.24.0";
   tag = "v${version}";
 
   # Upstream Linux binaries are statically linked against musl; the Rust
@@ -17,10 +17,10 @@ let
       stdenv.hostPlatform.rust.rustcTarget;
 
   hashes = {
-    "aarch64-apple-darwin" = "sha256-xqAyrgERGE92u2obsBGokM+ZQoob5wP9TJEjPekPg6Y=";
-    "x86_64-apple-darwin" = "sha256-HlUiOjw4QZkhqO5MOCG1rSGVTnBIGsHq33m57FRwEw8=";
-    "aarch64-unknown-linux-musl" = "sha256-5lbuk5afdhJgorhsNeZuuJcrSE2ck27iCUcrzblYOq4=";
-    "x86_64-unknown-linux-musl" = "sha256-048zrhdjVjYq4XO/P75Kc6wQEi/OJdMFYu5TDielTY0=";
+    "aarch64-apple-darwin" = "sha256-jvf4tf4SEyb73JKt7wz/1tOCUiJbHqS+IT9toSyWke8=";
+    "x86_64-apple-darwin" = "sha256-1rVpty12iUP6av5ZtmTJT5ZEBy2D5xPrtrrI5vUnCHc=";
+    "aarch64-unknown-linux-musl" = "sha256-Z/qbTF4q2Ji201DErbwcIhRlmZEbk/L4Jg5hS6WBaNo=";
+    "x86_64-unknown-linux-musl" = "sha256-E3eOEzMABgsza78m1YNJsRTyjMVTdoLiUY7KfA8dz6s=";
   };
 in
 stdenv.mkDerivation {
