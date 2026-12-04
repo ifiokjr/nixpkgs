@@ -10,7 +10,7 @@
 }:
 
 let
-  version = "0.40.19";
+  version = "0.40.21";
 
   platformKey =
     {
@@ -27,15 +27,15 @@ let
   assets = {
     "darwin" = {
       url = "https://github.com/ifiokjr/nixpkgs/releases/download/mirror/ollama/v${version}/Ollama-darwin.zip";
-      hash = "sha256-huzpBa2j04nhgkJqd6x9xDEcZUzleIEL4af9+puaPvA=";
+      hash = "sha256-teEs6W4tORJxoVYdA6SGuRaR6W/TLSMsINY4/NtQkHc=";
     };
     "linux-amd64" = {
       url = "https://github.com/ifiokjr/nixpkgs/releases/download/mirror/ollama/v${version}/ollama-linux-amd64.tar.zst";
-      hash = "sha256-jrmfndkcgvTFGiyJFBW/vfB71D9ifYJRTEff1hPSBw8=";
+      hash = "sha256-zROPjjNDOtfVwieFnn3AT2Mz5p+xrRcp2l2XJgIGTXs=";
     };
     "linux-arm64" = {
       url = "https://github.com/ifiokjr/nixpkgs/releases/download/mirror/ollama/v${version}/ollama-linux-arm64.tar.zst";
-      hash = "sha256-KeHdiCZijXPEllW0l8cMs/PED30NQ8qPihUKTm5NvHI=";
+      hash = "sha256-PB6ojqkm/ymW3tXSBipPyjzM3hmLKzmXYDsQ0SGovmc=";
     };
   };
 in

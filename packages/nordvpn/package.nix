@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "10.16.0";
+  version = "10.17.0";
 in
 stdenv.mkDerivation {
   pname = "nordvpn";
@@ -13,7 +13,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://downloads.nordcdn.com/apps/macos/generic/NordVPN-OpenVPN/${version}/NordVPN.pkg";
-    hash = "sha256-QjgQqvxWDkepvwTrw68G9w8aY8ZFVMlqnbNHhwK+mLs=";
+    hash = "sha256-3c5gE8HXo+os+SvUVqJiOu+ppDbLgJaZ+CcEOYwXzDc=";
   };
 
   dontUnpack = true;
