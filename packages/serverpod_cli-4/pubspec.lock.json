@@ -94,11 +94,11 @@
       "dependency": "transitive",
       "description": {
         "name": "built_value",
-        "sha256": "f87ea98192116f7093cb214551ce1929caae0681fdba282b3d8b4462adee7bb7",
+        "sha256": "c909bcf7b192256e8dc710efb11df369fdf069aa4f0615f49371d00eb0d7679f",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "8.13.0"
+      "version": "8.13.1"
     },
     "characters": {
       "dependency": "transitive",
@@ -164,11 +164,11 @@
       "dependency": "transitive",
       "description": {
         "name": "cli_util",
-        "sha256": "89b8801ba49f8b593fbf2d3e59efd0f566c46cd4ba6837ae2610c72b52a0f899",
+        "sha256": "d074d976edc0137e8730a064b22c8e5ea25c7ef7dde32bd94ab736934fb815f5",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "0.6.0"
+      "version": "0.6.2"
     },
     "clock": {
       "dependency": "transitive",
@@ -234,14 +234,14 @@
       "dependency": "transitive",
       "description": {
         "name": "coverage",
-        "sha256": "ff89e37c19355194e279d26dafe8e4bece46c9ea63a30be4dc68214f5bc290d3",
+        "sha256": "8877574b53777c6627f436538eaf4a0485eebb49e19a3cace38474af60584613",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "1.16.0"
+      "version": "1.16.2"
     },
     "crypto": {
-      "dependency": "transitive",
+      "dependency": "direct main",
       "description": {
         "name": "crypto",
         "sha256": "e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4",
@@ -254,21 +254,21 @@
       "dependency": "direct main",
       "description": {
         "name": "dart_data_home",
-        "sha256": "61b80017c4131cd3d52e8e89ecba4208c2f625cb80307c8d468d23680bc572be",
+        "sha256": "5838752f35096c2b15c63616069127fd35935953307857bda1630cd7953bf02a",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     "dart_mappable": {
       "dependency": "transitive",
       "description": {
         "name": "dart_mappable",
-        "sha256": "9515fee2997a47c22a7e55d7c38c63ff395688c0f8152a7b9bd2831b082a6d55",
+        "sha256": "c8f08f9d4ee070b13971e234d2d23240328e7156b6ead7c2dfd567518d2ee8b5",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.10.0"
+      "version": "4.11.0"
     },
     "dart_mcp": {
       "dependency": "direct main",
@@ -414,11 +414,11 @@
       "dependency": "transitive",
       "description": {
         "name": "hotreloader",
-        "sha256": "66871df468fc24eee81f1a0a7cb98acc104716f9b7376d355437b48d633c4ebf",
+        "sha256": "f7d4aff79897fded49f372f3f482ade79b3887d4db0d45a7a70f0f2f6bc44144",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.4.0"
+      "version": "4.5.0"
     },
     "http": {
       "dependency": "direct main",
@@ -454,11 +454,11 @@
       "dependency": "transitive",
       "description": {
         "name": "image",
-        "sha256": "19d2aafa92672df0edf30303c1aa82e6c74ef4e7cdc8676198ecbf5693941de0",
+        "sha256": "bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.13.0"
+      "version": "4.13.1"
     },
     "intl": {
       "dependency": "direct main",
@@ -674,11 +674,11 @@
       "dependency": "direct dev",
       "description": {
         "name": "postgres",
-        "sha256": "45a7ea2d064526500a44b1a62680e21406d5b3f3f3b1c21feb8b3053c2bad95e",
+        "sha256": "b4461cc5eb5043759b16217925f0ea76b14a7549732488d55d7293bc3078a414",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "3.6.0"
+      "version": "3.7.0"
     },
     "process": {
       "dependency": "transitive",
@@ -764,41 +764,41 @@
       "dependency": "transitive",
       "description": {
         "name": "serverpod_client",
-        "sha256": "9063849ad41b29d1ee7db248b5e316e16eca97761a2790b70aca417fc3dab919",
+        "sha256": "a68459c844cb2e6b46c33c2980fbab1ab000fe0df14c870467e45981c918a18d",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.1.2"
+      "version": "4.2.0"
     },
     "serverpod_database": {
       "dependency": "direct main",
       "description": {
         "name": "serverpod_database",
-        "sha256": "b1909fc8492f6d34d521541a2518882b872885d3a004e4a67879b247d70e3ce8",
+        "sha256": "f89b7393b862c4608c2e5427b3b1ae5aafbe5cc10c64bd019da31a7a69ac7392",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.1.2"
+      "version": "4.2.0"
     },
     "serverpod_embedded_postgres": {
       "dependency": "direct main",
       "description": {
         "name": "serverpod_embedded_postgres",
-        "sha256": "25bf07868dea8cbc26a463bcc59cd42711d4c24ce9e4376701b44778032a011b",
+        "sha256": "7cbb0045ca119d6140ec0f0094e5fe77a1bc35f5afad7220f8a948c780b3cf86",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.1.2"
+      "version": "4.2.0"
     },
     "serverpod_lints": {
       "dependency": "direct dev",
       "description": {
         "name": "serverpod_lints",
-        "sha256": "c9eea365ae2552f5559fcacd413f3bcbfb5bbd65879890744bc6fb41a62cad7f",
+        "sha256": "6e23633df1a0100a46a0fdfd3874a2cecea900f705a4f12d99c4dfb5baf098b7",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.1.2"
+      "version": "4.2.0"
     },
     "serverpod_logging": {
       "dependency": "transitive",
@@ -824,31 +824,31 @@
       "dependency": "direct main",
       "description": {
         "name": "serverpod_serialization",
-        "sha256": "80962ee80a7f316b4a4d85e41be222f769862997e5ccdf870d408c015526462f",
+        "sha256": "de812e8dae9824056e4cc8d7bd2906022546776c47eeb32d15b19570423201c5",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.1.2"
+      "version": "4.2.0"
     },
     "serverpod_service_client": {
       "dependency": "direct main",
       "description": {
         "name": "serverpod_service_client",
-        "sha256": "e96fd24e4ce44d660ee59c109fc681d851faefe6ef166467250529ef2685910a",
+        "sha256": "ae5b1eee5b886e6be1536c74808d9666fc835f75a057bd10bf4b2d6fed507429",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.1.2"
+      "version": "4.2.0"
     },
     "serverpod_shared": {
       "dependency": "direct main",
       "description": {
         "name": "serverpod_shared",
-        "sha256": "80a44cd13f89278fd989d8c138fcde51fddb0e3b99a66e82884d7515e29caf7e",
+        "sha256": "f3c52d5dcf27ecff08b8ae6c3ca616a7a05dd295f142c5f16804f078722a1207",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "4.1.2"
+      "version": "4.2.0"
     },
     "serverpod_tui": {
       "dependency": "direct main",
@@ -874,21 +874,21 @@
       "dependency": "transitive",
       "description": {
         "name": "shelf_packages_handler",
-        "sha256": "89f967eca29607c933ba9571d838be31d67f53f6e4ee15147d5dc2934fee1b1e",
+        "sha256": "7b777031586485816f79d8ea15470dcac045aee762d77b930185ae23374721ab",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "3.0.2"
+      "version": "3.0.3"
     },
     "shelf_static": {
       "dependency": "transitive",
       "description": {
         "name": "shelf_static",
-        "sha256": "480504af9e5323899c5be26a4f6c2fc4437d50954d39842f0290f4ae733d57b4",
+        "sha256": "fe0820d26d78b824abb2d5bfdecf10606b586144c43b8304402c1c3fb1df62dd",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     "shelf_web_socket": {
       "dependency": "transitive",
@@ -904,11 +904,11 @@
       "dependency": "direct main",
       "description": {
         "name": "skills",
-        "sha256": "fa40ea81923e608e0affd8f7a94f9e2f58f9ec7122f06d7240919d8181cdfcf3",
+        "sha256": "478792453a701037804849709f925ecfd347624e067356b6cc72625a807a06a9",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "0.3.1"
+      "version": "1.0.6"
     },
     "source_map_stack_trace": {
       "dependency": "transitive",
@@ -944,11 +944,11 @@
       "dependency": "transitive",
       "description": {
         "name": "sqlite3",
-        "sha256": "8765980411f9b6733534efe9d014fad0750fa649590598772c04692deb34886b",
+        "sha256": "1ae2e821614e7b69628ecb64273e8bc5401b14ab166ee7ea0035c35bb136cbd7",
         "url": "https://pub.dev"
       },
       "source": "hosted",
-      "version": "3.9.1"
+      "version": "3.9.2"
     },
     "sqlite3_connection_pool": {
       "dependency": "transitive",
@@ -1109,6 +1109,16 @@
       },
       "source": "hosted",
       "version": "1.4.0"
+    },
+    "unified_analytics": {
+      "dependency": "transitive",
+      "description": {
+        "name": "unified_analytics",
+        "sha256": "4013958a461aafcd9b80baf96b85e1537ae10991a05e7b05f34e4bee6202dfb0",
+        "url": "https://pub.dev"
+      },
+      "source": "hosted",
+      "version": "8.4.0"
     },
     "uuid": {
       "dependency": "direct main",

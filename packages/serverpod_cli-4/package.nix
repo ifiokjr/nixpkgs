@@ -12,13 +12,13 @@
 
 buildDartApplication rec {
   pname = "serverpod_cli-4";
-  version = "4.1.2";
+  version = "4.2.0";
 
   src = fetchFromGitHub {
     owner = "serverpod";
     repo = "serverpod";
     tag = version;
-    hash = "sha256-UpGQkt8lCyNeFcio7mUbVi1irgtcc7rtQ5G0YhdYfK4=";
+    hash = "sha256-+i17UTOQGsLJ90nyW1Q/3M+db1TA38/20+nJPTlwJUA=";
   };
 
   sourceRoot = "${src.name}/tools/serverpod_cli";
