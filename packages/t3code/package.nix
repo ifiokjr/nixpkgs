@@ -8,15 +8,15 @@
   # Keyed by the upstream release asset suffix; the updater rewrites this
   # record alongside `version`.
   t3codeHashes ? {
-    "darwin-arm64" = "sha256-PIGoP/Qwq1lQl9Vzt4retLIQa5gbug6h+NE4r3xyYKs=";
-    "linux-arm64" = "sha256-MwRAMKmGd/0J/EfrKtAe6hZsU0Fr4l/kYmnJf+J8gq8=";
-    "linux-x64" = "sha256-+n2sgfxD/iOg/Kmv8d+7067hw03oCBpcMFUkYVPO0NI=";
+    "darwin-arm64" = "sha256-3yh5QOjHWyP3Zrx3EQNR4dRWmrnp5idzzE462+EAnWQ=";
+    "linux-arm64" = "sha256-59xbuNX9AFn7yjFIEP0S5eQrZfQiJRQFnmzRuMRnABU=";
+    "linux-x64" = "sha256-6oCRPN+2yCNhTKwRDchrMtx6n7M2nO2s6gKe8IQU56Q=";
   },
 }:
 
 let
   pname = if channel == "nightly" then "t3code-nightly" else "t3code";
-  version = "0.1.14";
+  version = "0.1.15";
   resolvedVersion = if overrideVersion == null then version else overrideVersion;
 
   # Upstream ships no Intel macOS CLI archive; the desktop app is the supported
