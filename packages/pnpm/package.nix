@@ -2,12 +2,12 @@
 
 callPackage ./common.nix {
   pname = "pnpm";
-  version = "12.26.0";
+  version = "12.28.0";
   description = "Fast, disk space efficient package manager (standalone, no Node.js dependency)";
   hashes = {
-    "x86_64-linux" = "sha256-Zy9oQsxn8hQbHUUvRW2NyyYtCR5Gca+qPGEmZ4BuVM4=";
-    "aarch64-linux" = "sha256-fwd3lUwCJvFoecBaHU477BZN6aOGE90DiTUXdoqO7Sg=";
-    "x86_64-darwin" = "sha256-Eg7A4D4MaP0gLvS1tWDxaVvsKbN3VCtjdZO+5HcO9Vg=";
-    "aarch64-darwin" = "sha256-5M85mVHWFm6YQ79QwHqROcW1968CPfzxgbaJgJwPjDo=";
+    "x86_64-linux" = "sha256-K6E1x8+cjX8HdgMJsVPMw4vnyQSFAbyQfY2xIGq4E6U=";
+    "aarch64-linux" = "sha256-s7zwBmE3qIbpf/O+zXYEP6qqMp9MQKL4UlSTv6hWjFo=";
+    "x86_64-darwin" = "sha256-8kis/zniwpjUjpYYiZBrpLjwgqQLHOf97L+CVpwxcX0=";
+    "aarch64-darwin" = "sha256-Ju5l3LLD3teFcW4jP19Ke4JWsnWu8IZ8Vl64l/ew29M=";
   };
 }
