@@ -7,17 +7,17 @@
 }:
 
 let
-  version = "2.9.8";
+  version = "2.9.9";
   tag = "v${version}";
 
   # Rust target triple for the host platform, e.g. aarch64-apple-darwin.
   platformSuffix = stdenv.hostPlatform.rust.rustcTarget;
 
   hashes = {
-    "aarch64-apple-darwin" = "sha256-nwv2YDk9our/BEzcdETLCMc/I1hJth0iTYJaGUznyY4=";
-    "x86_64-apple-darwin" = "sha256-Sy9e3SY5t0cPA0I4syHXAC2N+0cm2FWPUsF6+sNw6yw=";
-    "aarch64-unknown-linux-gnu" = "sha256-1JWWwguXiM+PXY3fZEED1L3lbtI5dT8L25K6k2HVGQU=";
-    "x86_64-unknown-linux-gnu" = "sha256-6JCXW8JUmAe7zAtYT/r9pyzHyTNJ3ZnIBIPdeE9sRgk=";
+    "aarch64-apple-darwin" = "sha256-CakvnHiuj2IVYxFW3VWF8DiqgfniDRhdb4p9z+kl4X8=";
+    "x86_64-apple-darwin" = "sha256-qbOe8fsYOes6XDdXPzlnzkO+TqDMBZLKzsepJLL55ss=";
+    "aarch64-unknown-linux-gnu" = "sha256-A4eHzvICm0yCYKv+oXu/17evLWLgI9TWKdAAaEjDbfE=";
+    "x86_64-unknown-linux-gnu" = "sha256-ltBxp+/jEE86q2ZepM/XvoJoqbDh7NtGSLAQjakd2Qk=";
   };
 
   # SHA-256 hashes of the .sha256sum files published alongside each release.
@@ -27,10 +27,10 @@ let
   # During installPhase, the downloaded ZIP is verified against the contents
   # of these checksums, catching supply-chain attacks on the release artifacts.
   sha256sumHashes = {
-    "sha256sum-aarch64-apple-darwin" = "sha256-HKQjTnyUFzxEIknAOZBwzc4JzIQQksCm0gUQG73n3KM=";
-    "sha256sum-x86_64-apple-darwin" = "sha256-vRLzCMHXk/2yExzStHoSiBkbMjIdTODiBlbxUdW2+3A=";
-    "sha256sum-aarch64-unknown-linux-gnu" = "sha256-jrhlsjszDHMOEJRh6zweGFBJrOLNIKIALnvhwCPihNA=";
-    "sha256sum-x86_64-unknown-linux-gnu" = "sha256-9B+7QniVXQO3NcN/lXRwoUMr2uZD1nOGbpE+6m5KeFU=";
+    "sha256sum-aarch64-apple-darwin" = "sha256-k9twnW4+csKqkBVVpTllYjcVKR+CunvSwFAd4j0t9Iw=";
+    "sha256sum-x86_64-apple-darwin" = "sha256-gS56tA/z7EJZx/AfH87m/daQn4zCbKs5GP+6Fcd12Cw=";
+    "sha256sum-aarch64-unknown-linux-gnu" = "sha256-KpcUeApsxl8sMDQGd35yhanDvkAbkhWM7zdKtLz2S+o=";
+    "sha256sum-x86_64-unknown-linux-gnu" = "sha256-40Gwr5Du1i8Aq22+EehjgesAytdtgjfbxcxeJOmCQnc=";
   };
 in
 stdenv.mkDerivation {

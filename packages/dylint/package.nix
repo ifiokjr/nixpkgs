@@ -11,7 +11,7 @@
 }:
 
 let
-  version = "6.4.0";
+  version = "6.5.0";
   tag = "v${version}";
 
   # Rust target triple for the host platform, e.g. aarch64-apple-darwin.
@@ -19,10 +19,10 @@ let
 
   # Linux prebuilt hashes from upstream releases
   upstreamLinuxHashes = {
-    "cargo-dylint-aarch64-unknown-linux-gnu" = "sha256-he1cMvU5HCq38dHiEmrfYatwSbDBFRVnRTFX/6y+EaM=";
-    "dylint-link-aarch64-unknown-linux-gnu" = "sha256-CkBbzRssHJTKYDOOiSVo/8FqEqFtq2Mu2EhdtjNr6iM=";
-    "cargo-dylint-x86_64-unknown-linux-gnu" = "sha256-EadesrD1enJAoI3rlYmM97VNXVfgoI+DKOTOa2Jj708=";
-    "dylint-link-x86_64-unknown-linux-gnu" = "sha256-Bs+F0zEy5U2u90imuamJOaj45BGcr9J8Z15Wx8eoajg=";
+    "cargo-dylint-aarch64-unknown-linux-gnu" = "sha256-YyHv2FIpRi751a0b9Y4b+DEVKsx6grg5J2kbOEGfdJE=";
+    "dylint-link-aarch64-unknown-linux-gnu" = "sha256-pmIz5lFHjEVZ6BLkDaRazJob4cAT33cJy+RFxcbyiN8=";
+    "cargo-dylint-x86_64-unknown-linux-gnu" = "sha256-5OYl4vF1jzdLf4T07DcpLV1ecCmjcN6ap5njnoFT548=";
+    "dylint-link-x86_64-unknown-linux-gnu" = "sha256-9F9FOXj3IL23sG+qc7iWvRagGSSC5lgR/68ckR3GD5s=";
   };
 
   hasUpstreamBinary = stdenv.isLinux;
@@ -53,7 +53,7 @@ let
     owner = "trailofbits";
     repo = "dylint";
     rev = tag;
-    hash = "sha256-RLalWaoObvaAKleawusmTb+3O/ZHEll2az7NZao2sDE=";
+    hash = "sha256-yNI7GKEuYXwhGghOfvS45MiUoSJougqYh7/Br+YggFQ=";
   };
 
   sourceBuild = rustPlatform.buildRustPackage {

@@ -8,7 +8,7 @@
 }:
 
 let
-  version = "1.32.0-pre";
+  version = "1.33.0-pre";
 in
 import ../zed/package.nix {
   inherit
@@ -22,9 +22,9 @@ import ../zed/package.nix {
   channel = "preview";
   overrideVersion = version;
   zedHashes = {
-    "aarch64-darwin" = "sha256-Dn1UAYRcY7705GutnjSyB8h86i3HPNCv5wxvpNkmXr4=";
-    "x86_64-darwin" = "sha256-3uCF8pYoNudkXs9OEJQcP2kOf1r4uaDCnfaPV3DiexU=";
-    "aarch64-linux" = "sha256-O++dD7dDpn1Ps5a1hTXuifuQn0lbaUB6NB7pwY28xko=";
-    "x86_64-linux" = "sha256-ZEo21n3Tsr7FDFx+X7Vnw1exqB+R7Fr6aZx/9SQyBGQ=";
+    "aarch64-darwin" = "sha256-J8cZ0FnFlhOmLNuXBgyWwjjYUF2RAnOkwi1hztwuZ7Y=";
+    "x86_64-darwin" = "sha256-q7P91F6GUNhGwa8NbgYr77K6QdUKRkmv46WyZKFtr0Y=";
+    "aarch64-linux" = "sha256-10mbiLDKxT5t9ESwosN9G8WEPzE5Og28JfBFK45tN6s=";
+    "x86_64-linux" = "sha256-uWZk2Ysi4okg2G0AYXqYmDUcU6bipzyXwz0/3CT2wIc=";
   };
 }

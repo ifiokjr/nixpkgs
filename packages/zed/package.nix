@@ -8,16 +8,16 @@
   channel ? "stable",
   overrideVersion ? null,
   zedHashes ? {
-    "aarch64-darwin" = "sha256-vBAfqriWo09PEPCcyzntu8zAaqS6iyIHA7YXPXKEq/A=";
-    "x86_64-darwin" = "sha256-mKvOZZvZbaqhnt4YYfuZ2z5r9sIdy3mHVYN1MQ6EY1A=";
-    "aarch64-linux" = "sha256-WyEQNbPzz6aZ+GO9468PhL5TreG+mDUSqbwZJHA12Jo=";
-    "x86_64-linux" = "sha256-JMPn0AsGJx6fINcfS5v/mAnmoC2E9Nwowy+aqJwyK7c=";
+    "aarch64-darwin" = "sha256-k8NTSllHrTBk6mdv/rNnUOmDl7ByTJgZyKuwfbt86q4=";
+    "x86_64-darwin" = "sha256-XNWwVMh9VhAQLBosYuUJxjFKWQ/rmjxLZg3TPBMtP4o=";
+    "aarch64-linux" = "sha256-XRc7/pa4eQkyV9MuCqoNTICRHLmsVTYmoQ8VHR6uE3I=";
+    "x86_64-linux" = "sha256-zhZLPx+SzJRzecbB2tNZ0NesBf4UOaXvOH9N28KoIhw=";
   },
 }:
 
 let
   pname = if channel == "preview" then "zed-preview" else "zed";
-  version = "1.31.0";
+  version = "1.32.0";
   resolvedVersion = if overrideVersion == null then version else overrideVersion;
   tag = "v${resolvedVersion}";
   arch = if stdenv.hostPlatform.isAarch64 then "aarch64" else "x86_64";
