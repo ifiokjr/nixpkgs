@@ -1809,6 +1809,18 @@ def update-knope [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "knope" $file $latest_version $entries $dry_run
 }
 
+def update-leptos-aria [packages_dir: string, dry_run: bool] {
+  let latest_version = (github-latest-tag "ifiokjr" "leptos_aria" | str replace --regex '^v' '')
+  let file = $"($packages_dir)/leptos-aria/package.nix"
+  let base = $"https://github.com/ifiokjr/leptos_aria/releases/download/v($latest_version)"
+  let entries = [
+    { key: "aarch64-apple-darwin", url: $"($base)/leptos-aria-aarch64-apple-darwin-v($latest_version).tar.gz" }
+    { key: "aarch64-unknown-linux-musl", url: $"($base)/leptos-aria-aarch64-unknown-linux-musl-v($latest_version).tar.gz" }
+    { key: "x86_64-unknown-linux-musl", url: $"($base)/leptos-aria-x86_64-unknown-linux-musl-v($latest_version).tar.gz" }
+  ]
+  update-versioned-keyed-hashes "leptos-aria" $file $latest_version $entries $dry_run
+}
+
 def update-herdr [packages_dir: string, dry_run: bool] {
   let tag = (github-latest-tag "herdrdev" "herdr")
   let latest_version = ($tag | str replace --regex '^v' '')
@@ -2416,6 +2428,7 @@ def main [
     { name: "kani", run: {|| update-kani $packages_dir $dry_run } }
     { name: "ccase", run: {|| update-prebuilt-ccase $packages_dir $dry_run } }
     { name: "knope", run: {|| update-knope $packages_dir $dry_run } }
+    { name: "leptos-aria", run: {|| update-leptos-aria $packages_dir $dry_run } }
     { name: "mbx", run: {|| update-mbx $packages_dir $dry_run } }
     { name: "mdt", run: {|| update-mdt $packages_dir $dry_run } }
     { name: "melos_6", run: {|| update-melos-6 $packages_dir $dry_run } }
