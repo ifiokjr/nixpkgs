@@ -89,6 +89,7 @@
         patrol = self.patrol_cli;
         patrol-cli = self.patrol_cli;
         pina = pkgs.callPackage ./packages/pina/package.nix { };
+        pina-curve = pkgs.callPackage ./packages/pina-curve/package.nix { };
         pnpm-10 = pkgs.callPackage ./packages/pnpm-10/package.nix { };
         pnpm-11 = pkgs.callPackage ./packages/pnpm-11/package.nix { };
         pnpm-12 = pkgs.callPackage ./packages/pnpm/package.nix { };
