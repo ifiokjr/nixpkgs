@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "0.1.3";
+  version = "0.1.4";
   tag = "v${version}";
   system = stdenv.hostPlatform.system;
   assets = {
@@ -13,8 +13,8 @@ let
     "x86_64-linux" = "x86_64-unknown-linux-musl";
   };
   hashes = {
-    "aarch64-unknown-linux-musl" = "sha256-1344gXJgPEogKBZg+opeJl8bAL8etU0toslk9BP/uew=";
-    "x86_64-unknown-linux-musl" = "sha256-Y0I/JZY1TNAG/7CX7uUX4vAkIxfagcsuhR5uGrXxP7E=";
+    "aarch64-unknown-linux-musl" = "sha256-qvndkgicI4m5ZoZVS9Ki4W2gLkHBtb+I3Vp2adU0/tI=";
+    "x86_64-unknown-linux-musl" = "sha256-GXsI/8SR1XvoKJvo+18N5GrleaV7mlFxXZBae0sB0/g=";
   };
   target = assets.${system} or (throw "simbox: unsupported system ${system}");
   release = "simbox-${tag}-${target}";
