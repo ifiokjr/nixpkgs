@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "0.1.1";
+  version = "0.1.4";
   tag = "v${version}";
   system = stdenv.hostPlatform.system;
   assets = {
@@ -13,8 +13,8 @@ let
     "x86_64-linux" = "x86_64-unknown-linux-musl";
   };
   hashes = {
-    "aarch64-unknown-linux-musl" = "sha256-Xt4tNEfCH7U91hh2gXdjf2ZrTK1nSt8t+gz2FDIynfY=";
-    "x86_64-unknown-linux-musl" = "sha256-iaswAHGgncWWnItfxBD4rVJIW+/kj5eqY44KKNaNHd4=";
+    "aarch64-unknown-linux-musl" = "sha256-qvndkgicI4m5ZoZVS9Ki4W2gLkHBtb+I3Vp2adU0/tI=";
+    "x86_64-unknown-linux-musl" = "sha256-GXsI/8SR1XvoKJvo+18N5GrleaV7mlFxXZBae0sB0/g=";
   };
   target = assets.${system} or (throw "simbox: unsupported system ${system}");
   release = "simbox-${tag}-${target}";
@@ -30,12 +30,15 @@ stdenv.mkDerivation {
 
   sourceRoot = release;
   dontBuild = true;
+  dontStrip = true;
 
   installPhase = ''
     runHook preInstall
 
     install -Dm755 simbox "$out/bin/simbox"
     install -Dm644 -t "$out/share/licenses/simbox" LICENSE-MIT LICENSE-UNLICENSE
+
+    cp -R THIRD-PARTY-NOTICES/ "$out/share/licenses/simbox/"
 
     runHook postInstall
   '';
