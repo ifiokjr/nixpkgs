@@ -2332,6 +2332,17 @@ def update-sbpf-linker [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "sbpf-linker" $file $latest_version $entries $dry_run
 }
 
+def update-simbox [packages_dir: string, dry_run: bool] {
+  let latest_version = (github-latest-tag "leptoskit" "simbox" | str replace --regex '^v' '')
+  let file = $"($packages_dir)/simbox/package.nix"
+  let base = $"https://github.com/leptoskit/simbox/releases/download/v($latest_version)"
+  let entries = [
+    { key: "aarch64-unknown-linux-musl", url: $"($base)/simbox-v($latest_version)-aarch64-unknown-linux-musl.tar.gz" }
+    { key: "x86_64-unknown-linux-musl", url: $"($base)/simbox-v($latest_version)-x86_64-unknown-linux-musl.tar.gz" }
+  ]
+  update-versioned-keyed-hashes "simbox" $file $latest_version $entries $dry_run
+}
+
 def update-prebuilt-ccase [packages_dir: string, dry_run: bool] {
   let tag = (github-latest-tag "stringcase" "ccase")
   let latest_version = ($tag | str replace --regex '^v' '')
@@ -2464,6 +2475,7 @@ def main [
     { name: "racket-minimal", run: {|| update-racket $packages_dir $dry_run } }
     { name: "rive-cli", run: {|| update-rive-cli $packages_dir $dry_run } }
     { name: "sbpf-linker", run: {|| update-sbpf-linker $packages_dir $dry_run } }
+    { name: "simbox", run: {|| update-simbox $packages_dir $dry_run } }
     { name: "solana-verify", run: {|| update-solana-verify $packages_dir $dry_run } }
     { name: "serverpod_cli-3", run: {|| update-serverpod-cli-3 $packages_dir $dry_run } }
     { name: "serverpod_cli-4", run: {|| update-serverpod-cli-4 $packages_dir $dry_run } }
