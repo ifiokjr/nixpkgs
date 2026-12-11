@@ -1064,6 +1064,59 @@ def update-codex [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "codex-cli" $file $latest_version $entries $dry_run
 }
 
+def update-dapp-store [packages_dir: string, dry_run: bool] {
+  let package = "dapp-store"
+  let package_dir = $"($packages_dir)/($package)"
+  let file = $"($package_dir)/package.nix"
+  let original = (open $file --raw)
+  let current_version = (parse-capture $original 'version = "([^"]+)"')
+  if ($current_version | is-empty) {
+    fail $"could not parse version for ($package)"
+  }
+
+  # pub.dev lists versions in publish order.
+  let release = (
+    http get "https://pub.dev/api/packages/solana_kit_dapp_publisher_cli"
+    | get versions
+    | where {|v| not ($v.version | split row "+" | first | str contains "-") }
+    | last
+  )
+  let latest_version = $release.version
+  if $current_version == $latest_version {
+    log-ok $package $"up to date \(v($current_version)\)"
+    return false
+  }
+
+  log-update $package $"v($current_version) → v($latest_version)"
+  if $dry_run {
+    return true
+  }
+
+  log-sub "fetching source archive..."
+  let archive = (^nix store prefetch-file --json $release.archive_url | from json)
+  let updated = (set-src-hash (replace-version $original $latest_version) $archive.hash)
+
+  log-sub "regenerating pubspec.lock.json..."
+  let tmp = (^mktemp -d | str trim)
+  let script = '
+    cd "$1" &&
+    tar -xzf "$2" &&
+    yq -i "del(.resolution)" pubspec.yaml &&
+    dart pub get 1>/dev/null &&
+    yq -o=json "." pubspec.lock
+  '
+  let lock = (^nix shell nixpkgs#dart nixpkgs#yq-go --command bash -c $script _ $tmp $archive.storePath | complete)
+  ^rm -rf $tmp
+  if $lock.exit_code != 0 {
+    fail $"pubspec.lock regeneration failed for ($package) ($latest_version): ($lock.stderr | str trim)"
+  }
+
+  $lock.stdout | save -f $"($package_dir)/pubspec.lock.json"
+  $updated | save -f $file
+  log-ok $package "updated"
+  true
+}
+
 def update-deno [packages_dir: string, dry_run: bool] {
   let latest_version = (github-latest-tag "denoland" "deno" | str replace --regex '^v' '')
   let file = $"($packages_dir)/deno/package.nix"
@@ -2455,6 +2508,7 @@ def main [
     { name: "cargo-clean-all", run: {|| update-prebuilt-cargo-clean-all $packages_dir $dry_run } }
     { name: "cargo-interactive-update", run: {|| update-prebuilt-cargo-interactive $packages_dir $dry_run } }
     { name: "codex-cli", run: {|| update-codex $packages_dir $dry_run } }
+    { name: "dapp-store", run: {|| update-dapp-store $packages_dir $dry_run } }
     { name: "deno", run: {|| update-deno $packages_dir $dry_run } }
     { name: "dotnet-sdk", run: {|| update-dotnet $packages_dir $dry_run } }
     { name: "dylint", run: {|| update-dylint $packages_dir $dry_run } }
