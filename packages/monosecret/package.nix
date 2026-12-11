@@ -7,7 +7,7 @@
 }:
 
 let
-  version = "0.5.3";
+  version = "0.5.4";
 
   # Rust target triple for the host platform, e.g. aarch64-apple-darwin.
   platformSuffix = stdenv.hostPlatform.rust.rustcTarget;
@@ -15,9 +15,9 @@ let
   # Official release binaries, built from stable Rust and attested by the
   # upstream publish workflow (RUSTSEC-2026-0620 mitigation).
   hashes = {
-    "aarch64-apple-darwin" = "sha256-h8nYsH9KRmj48/DCyOGt1AppQcbqyNTX0gIs61L37hA=";
-    "aarch64-unknown-linux-gnu" = "sha256-uvxrTPTHTpnK3iji8EaZ07FXQnhzL3APGlW2oU/q/RE=";
-    "x86_64-unknown-linux-gnu" = "sha256-h1gZ/7ukBgdhLFSjqL3/RRGf/CxNhaa4i3aevXU8i1Q=";
+    "aarch64-apple-darwin" = "sha256-Ewm2rIcD7lEGccfjEyHqCl675xs8V4coB4q7aPp9sYs=";
+    "aarch64-unknown-linux-gnu" = "sha256-abpa6R9phaGEdFbDeUtZnpI/Hoszr00Akf+Ato/cbCc=";
+    "x86_64-unknown-linux-gnu" = "sha256-9+dMUgsE4Zj33ZMzS+7+jz4GHjRoMbDjREab1Yu38ec=";
   };
 in
 stdenv.mkDerivation {
