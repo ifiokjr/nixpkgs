@@ -58,6 +58,7 @@
         cargo-interactive-update = pkgs.callPackage ./packages/cargo-interactive-update/package.nix { };
         ccase = pkgs.callPackage ./packages/ccase/package.nix { };
         codex-cli = pkgs.callPackage ./packages/codex-cli/package.nix { };
+        dapp-store = pkgs.callPackage ./packages/dapp-store/package.nix { };
         deno = pkgs.callPackage ./packages/deno/package.nix { };
         dotnet-sdk = pkgs.callPackage ./packages/dotnet-sdk/package.nix { };
         dylint = pkgs.callPackage ./packages/dylint/package.nix { };
