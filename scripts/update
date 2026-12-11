@@ -8,7 +8,7 @@
 # - Versioned vendor-manifest packages (antigravity-cli, rive-cli)
 # - Homebrew-cask versioned packages (gpg-suite, nordvpn, zoom)
 # - Rolling URL packages (steam)
-# - Rust packages built from source (cargo-clean-all, cargo-interactive-update, dylint, knope, pina)
+# - Rust packages built from source (cargo-clean-all, cargo-interactive-update, dylint, knope, pina, pina-amm)
 
 # ANSI helpers
 
@@ -2203,6 +2203,11 @@ def update-pina [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "pina" $file $latest_version $entries $dry_run
 }
 
+def update-pina-amm [repo_root: string, packages_dir: string, dry_run: bool] {
+  let latest_version = (github-latest-tag "pina-rs" "amm" | str replace --regex '^v' '')
+  update-rust-package $repo_root $packages_dir "pina-amm" $latest_version $"v($latest_version)" "pina-rs" "amm" $dry_run
+}
+
 def update-pina-curve [repo_root: string, packages_dir: string, dry_run: bool] {
   let latest_version = (github-latest-tag "pina-rs" "bonding_curve" | str replace --regex '^v' '')
   update-rust-package $repo_root $packages_dir "pina-curve" $latest_version $"v($latest_version)" "pina-rs" "bonding_curve" $dry_run
@@ -2473,6 +2478,7 @@ def main [
     { name: "ollama", run: {|| update-ollama $packages_dir $dry_run } }
     { name: "op", run: {|| update-op $packages_dir $dry_run } }
     { name: "pina", run: {|| update-pina $packages_dir $dry_run } }
+    { name: "pina-amm", run: {|| update-pina-amm $root $packages_dir $dry_run } }
     { name: "pina-curve", run: {|| update-pina-curve $root $packages_dir $dry_run } }
     { name: "pnpm", run: {|| update-pnpm $packages_dir $dry_run } }
     { name: "pnpm-10", run: {|| update-pnpm-10 $packages_dir $dry_run } }
