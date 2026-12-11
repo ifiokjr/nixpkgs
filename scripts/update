@@ -1847,6 +1847,19 @@ def update-ironclaw [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "ironclaw" $file $latest_version $entries $dry_run
 }
 
+def update-leptoskit [packages_dir: string, dry_run: bool] {
+  let tag = (github-latest-tag "leptoskit" "leptoskit")
+  let latest_version = ($tag | str replace --regex '^v' '')
+  let file = $"($packages_dir)/leptoskit/package.nix"
+  let base = $"https://github.com/leptoskit/leptoskit/releases/download/($tag)"
+  let entries = [
+    { key: "aarch64-apple-darwin", url: $"($base)/leptoskit-aarch64-apple-darwin-($tag).tar.gz" }
+    { key: "aarch64-unknown-linux-musl", url: $"($base)/leptoskit-aarch64-unknown-linux-musl-($tag).tar.gz" }
+    { key: "x86_64-unknown-linux-musl", url: $"($base)/leptoskit-x86_64-unknown-linux-musl-($tag).tar.gz" }
+  ]
+  update-versioned-keyed-hashes "leptoskit" $file $latest_version $entries $dry_run
+}
+
 def update-mbx [packages_dir: string, dry_run: bool] {
   let latest_version = (github-latest-tag "jdx" "mr-boxington" | str replace --regex '^v' '')
   let file = $"($packages_dir)/mbx/package.nix"
@@ -2429,6 +2442,7 @@ def main [
     { name: "ccase", run: {|| update-prebuilt-ccase $packages_dir $dry_run } }
     { name: "knope", run: {|| update-knope $packages_dir $dry_run } }
     { name: "leptos-aria", run: {|| update-leptos-aria $packages_dir $dry_run } }
+    { name: "leptoskit", run: {|| update-leptoskit $packages_dir $dry_run } }
     { name: "mbx", run: {|| update-mbx $packages_dir $dry_run } }
     { name: "mdt", run: {|| update-mdt $packages_dir $dry_run } }
     { name: "melos_6", run: {|| update-melos-6 $packages_dir $dry_run } }

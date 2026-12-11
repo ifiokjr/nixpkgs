@@ -72,6 +72,7 @@
         kani = pkgs.callPackage ./packages/kani/package.nix { };
         knope = pkgs.callPackage ./packages/knope/package.nix { };
         leptos-aria = pkgs.callPackage ./packages/leptos-aria/package.nix { };
+        leptoskit = pkgs.callPackage ./packages/leptoskit/package.nix { };
         mbx = pkgs.callPackage ./packages/mbx/package.nix { };
         mdt = pkgs.callPackage ./packages/mdt/package.nix { };
         melos_6 = pkgs.callPackage ./packages/melos_6/package.nix { };
