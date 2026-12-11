@@ -1899,57 +1899,16 @@ def update-rust-pina [repo_root: string, packages_dir: string, dry_run: bool] {
   true
 }
 
-def update-monosecret [repo_root: string, dry_run: bool] {
-  let owner = "ifiokjr"
-  let repo = "monosecret"
-  let tag = (try {
-    github-latest-tag $owner $repo
-  } catch {|err|
-    log-warn $"monosecret lookup failed, using current version \(($err.msg)\)"
-    return false
-  })
-  let latest_version = ($tag | str replace --regex '^v' '')
-  let source_url = $"https://github.com/($owner)/($repo)/archive/refs/tags/($tag).tar.gz"
-  let file = $"($repo_root)/packages/monosecret/package.nix"
-  let content = (open $file --raw)
-  let current_version = (parse-capture $content 'version = "([^"]+)"')
-  if ($current_version | is-empty) {
-    fail "could not parse version for monosecret"
-  }
-
-  if $current_version == $latest_version {
-    log-ok "monosecret" $"up to date \(($tag)\)"
-    return false
-  }
-
-  log-update "monosecret" $"v($current_version) → ($tag)"
-  if $dry_run {
-    return true
-  }
-
-  log-sub "fetching source archive..."
-  let source_hash = (prefetch-sri-unpack $source_url)
-
-  let staged = (
-    set-cargo-hash-fake
-      (set-src-hash
-        (replace-version $content $latest_version)
-        $source_hash)
-  )
-
-  let staged = ($staged | str replace --regex 'rev = "([^"]+)"' $"rev = \"($tag)\"")
-
-  try {
-    $staged | save -f $file
-    let cargo_hash = (derive-cargo-hash $repo_root "monosecret")
-    let final_content = (set-cargo-hash $staged $cargo_hash)
-    $final_content | save -f $file
-    log-ok "monosecret" "updated"
-    true
-  } catch {|err|
-    $content | save -f $file
-    fail $"build failed, restored original \(($err.msg)\)"
-  }
+def update-monosecret [packages_dir: string, dry_run: bool] {
+  let latest_version = (github-latest-tag "ifiokjr" "monosecret" | str replace --regex '^v' '')
+  let file = $"($packages_dir)/monosecret/package.nix"
+  let base = $"https://github.com/ifiokjr/monosecret/releases/download/v($latest_version)"
+  let entries = [
+    { key: "aarch64-apple-darwin", url: $"($base)/monosecret-aarch64-apple-darwin-v($latest_version).tar.gz" }
+    { key: "aarch64-unknown-linux-gnu", url: $"($base)/monosecret-aarch64-unknown-linux-gnu-v($latest_version).tar.gz" }
+    { key: "x86_64-unknown-linux-gnu", url: $"($base)/monosecret-x86_64-unknown-linux-gnu-v($latest_version).tar.gz" }
+  ]
+  update-versioned-keyed-hashes "monosecret" $file $latest_version $entries $dry_run
 }
 
 def update-flake-lock [repo_root: string, dry_run: bool] {
@@ -2471,7 +2430,7 @@ def main [
     { name: "pnpm", run: {|| update-pnpm $packages_dir $dry_run } }
     { name: "pnpm-10", run: {|| update-pnpm-10 $packages_dir $dry_run } }
     { name: "pnpm-11", run: {|| update-pnpm-11 $packages_dir $dry_run } }
-    { name: "monosecret", run: {|| update-monosecret $root $dry_run } }
+    { name: "monosecret", run: {|| update-monosecret $packages_dir $dry_run } }
     { name: "racket-minimal", run: {|| update-racket $packages_dir $dry_run } }
     { name: "rive-cli", run: {|| update-rive-cli $packages_dir $dry_run } }
     { name: "sbpf-linker", run: {|| update-sbpf-linker $packages_dir $dry_run } }
