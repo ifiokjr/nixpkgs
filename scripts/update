@@ -1383,6 +1383,20 @@ def update-kani [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "kani" $file $latest_version $entries $dry_run
 }
 
+def update-solana-kit-publisher [packages_dir: string, dry_run: bool] {
+  let tag = (github-latest-release-tag-with-prefix "pina-rs" "solana_kit" "publisher-cli-v" [])
+  let latest_version = ($tag | str replace --regex '^publisher-cli-v' '')
+  let file = $"($packages_dir)/solana-kit-publisher/package.nix"
+  let base = $"https://github.com/pina-rs/solana_kit/releases/download/($tag)"
+  let entries = [
+    { key: "aarch64-apple-darwin", url: $"($base)/solana-kit-publisher-aarch64-apple-darwin-($tag).tar.gz" }
+    { key: "x86_64-apple-darwin", url: $"($base)/solana-kit-publisher-x86_64-apple-darwin-($tag).tar.gz" }
+    { key: "aarch64-unknown-linux-musl", url: $"($base)/solana-kit-publisher-aarch64-unknown-linux-musl-($tag).tar.gz" }
+    { key: "x86_64-unknown-linux-musl", url: $"($base)/solana-kit-publisher-x86_64-unknown-linux-musl-($tag).tar.gz" }
+  ]
+  update-versioned-keyed-hashes "solana-kit-publisher" $file $latest_version $entries $dry_run
+}
+
 def update-solana-verify [packages_dir: string, dry_run: bool] {
   let latest_version = (github-latest-tag "solana-foundation" "solana-verifiable-build" | str replace --regex '^v' '')
   let file = $"($packages_dir)/solana-verify/package.nix"
@@ -2462,9 +2476,10 @@ def main [
     { name: "rive-cli", run: {|| update-rive-cli $packages_dir $dry_run } }
     { name: "sbpf-linker", run: {|| update-sbpf-linker $packages_dir $dry_run } }
     { name: "simbox", run: {|| update-simbox $packages_dir $dry_run } }
-    { name: "solana-verify", run: {|| update-solana-verify $packages_dir $dry_run } }
     { name: "serverpod_cli-3", run: {|| update-serverpod-cli-3 $packages_dir $dry_run } }
     { name: "serverpod_cli-4", run: {|| update-serverpod-cli-4 $packages_dir $dry_run } }
+    { name: "solana-kit-publisher", run: {|| update-solana-kit-publisher $packages_dir $dry_run } }
+    { name: "solana-verify", run: {|| update-solana-verify $packages_dir $dry_run } }
     { name: "steam", run: {|| update-rolling-steam $packages_dir $dry_run } }
     { name: "surfpool", run: {|| update-surfpool $packages_dir $dry_run } }
     { name: "swift-format", run: {|| update-prebuilt-swift-format $packages_dir $dry_run } }

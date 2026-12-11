@@ -104,12 +104,13 @@
         rive-cli = pkgs.callPackage ./packages/rive-cli/package.nix { };
         sbpf-linker = pkgs.callPackage ./packages/sbpf-linker/package.nix { };
         simbox = pkgs.callPackage ./packages/simbox/package.nix { };
-        solana-verify = pkgs.callPackage ./packages/solana-verify/package.nix { };
         serverpod_cli-3 = pkgs.callPackage ./packages/serverpod_cli-3/package.nix { };
         serverpod_cli-4 = pkgs.callPackage ./packages/serverpod_cli-4/package.nix { };
         serverpod = self.serverpod_cli-4;
         serverpod-cli = self.serverpod_cli-4;
         serverpod_cli = self.serverpod_cli-4;
+        solana-kit-publisher = pkgs.callPackage ./packages/solana-kit-publisher/package.nix { };
+        solana-verify = pkgs.callPackage ./packages/solana-verify/package.nix { };
         steam = pkgs.callPackage ./packages/steam/package.nix { };
         surfpool = pkgs.callPackage ./packages/surfpool/package.nix { };
         swift-format = pkgs.callPackage ./packages/swift-format/package.nix { };
