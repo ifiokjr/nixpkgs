@@ -164,9 +164,8 @@ jobs:
           set -euo pipefail
           CHANGED=$(jq -r '.[]' <<< '${{ needs.detect-changes.outputs.linux-packages }}')
           # cargo-clean-all, pina, and wait-for-them gained a working glibc
-          # runtime via autoPatchelfHook. simbox ships upstream third-party
-          # notices and license files.
-          GROWTH_ALLOWLIST="cargo-clean-all pina wait-for-them simbox"
+          # runtime via autoPatchelfHook.
+          GROWTH_ALLOWLIST="cargo-clean-all pina wait-for-them"
           FAILED=0
           # nix path-info -S prints "size path", but the column order is not
           # guaranteed across nix versions: take whichever field is numeric.
