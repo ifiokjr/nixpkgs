@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "0.1.16-nightly.20261211.6042";
+  version = "0.1.16-nightly.20261212.6093";
 in
 # Nightly channel of the same self-contained CLI archive. Both packages install
 # `bin/t3`, matching the other version tracks in this repo (pnpm-10/pnpm-11,
@@ -21,8 +21,8 @@ import ../t3code/package.nix {
   channel = "nightly";
   overrideVersion = version;
   t3codeHashes = {
-    "darwin-arm64" = "sha256-nolaL5Cs5J3aKYluMvwfpM3eAMG7YQO+3diofOfDnNk=";
-    "linux-arm64" = "sha256-UijiiFp2wPTIn1rivwsSZZfwJPl6/NWvBOTQWwet/jM=";
-    "linux-x64" = "sha256-ZRqTZf/NM2cM4ZHmOlB9xBXVivAgT+nMFEqj8AVzX1s=";
+    "darwin-arm64" = "sha256-3wwcgeIx1Getg80K3NnKnhet5iudGbZzJlGA65AsnCE=";
+    "linux-arm64" = "sha256-NFeK2wWCsbmpIuQo3fUGJQzzJoaYGpvhBOBSLrlgnic=";
+    "linux-x64" = "sha256-CjjQ/hpGlEbViN7kcyYgoAy950tp1Y/p5P5alUV898s=";
   };
 }
