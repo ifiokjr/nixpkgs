@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "0.4.0";
+  version = "0.5.0";
   tag = "v${version}";
   system = stdenv.hostPlatform.system;
   assets = {
@@ -14,9 +14,9 @@ let
     "x86_64-linux" = "x86_64-unknown-linux-musl";
   };
   hashes = {
-    "aarch64-apple-darwin" = "sha256-XY8N/HZrftDte1h/uidTk/xLYGkBwrE98n/oBBizmPw=";
-    "aarch64-unknown-linux-musl" = "sha256-7olqelrAS1m0Dj1/jDswRl5l98toUKKf0E5cMaHhTsA=";
-    "x86_64-unknown-linux-musl" = "sha256-ZESj6ebMTBpDKuvwNJ8iU8j+W5NZy708sl/uMxfwLmE=";
+    "aarch64-apple-darwin" = "sha256-xilZRu7SFg/Lf90No6QHSxOMsAkiX0xsRL1sF/Pv8Vw=";
+    "aarch64-unknown-linux-musl" = "sha256-l24YQEAVQSimU7oTpqQZgmw6rz6oz6i4X8dXEEapWH0=";
+    "x86_64-unknown-linux-musl" = "sha256-35RGaq4dFSzO/ul6/yheV39IKY5RRaUx1djTtCa+s6s=";
   };
   target = assets.${system} or (throw "leptoskit: unsupported system ${system}");
 in
@@ -35,8 +35,10 @@ stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
 
+    # Upstream ships two builds that differ only in the embedded command name.
+    # The symlink avoids installing a second ~69 MiB binary.
     install -Dm755 lk "$out/bin/lk"
-    install -Dm755 leptoskit "$out/bin/leptoskit"
+    ln -s lk "$out/bin/leptoskit"
 
     runHook postInstall
   '';
