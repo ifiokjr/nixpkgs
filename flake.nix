@@ -120,6 +120,7 @@
         t3code = pkgs.callPackage ./packages/t3code/package.nix { };
         t3code-nightly = pkgs.callPackage ./packages/t3code-nightly/package.nix { };
         t3code-app-nightly = pkgs.callPackage ./packages/t3code-app-nightly/package.nix { };
+        vork = pkgs.callPackage ./packages/vork/package.nix { };
         wait-for-them = pkgs.callPackage ./packages/wait-for-them/package.nix { };
         zed = pkgs.callPackage ./packages/zed/package.nix { };
         zed-preview = pkgs.callPackage ./packages/zed-preview/package.nix { };
