@@ -2404,6 +2404,17 @@ def update-simbox [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "simbox" $file $latest_version $entries $dry_run
 }
 
+def update-vork [packages_dir: string, dry_run: bool] {
+  let latest_version = (github-latest-tag "voyager-so" "vork" | str replace --regex '^v' '')
+  let file = $"($packages_dir)/vork/package.nix"
+  let base = $"https://github.com/voyager-so/vork/releases/download/v($latest_version)"
+  let entries = [
+    { key: "darwin-arm64", url: $"($base)/vork-($latest_version)-darwin-arm64.tar.xz" }
+    { key: "linux-x64", url: $"($base)/vork-($latest_version)-linux-x64.tar.xz" }
+  ]
+  update-versioned-keyed-hashes "vork" $file $latest_version $entries $dry_run
+}
+
 def update-prebuilt-ccase [packages_dir: string, dry_run: bool] {
   let tag = (github-latest-tag "stringcase" "ccase")
   let latest_version = ($tag | str replace --regex '^v' '')
@@ -2552,6 +2563,7 @@ def main [
     { name: "t3code", run: {|| update-t3code $packages_dir $dry_run } }
     { name: "t3code-nightly", run: {|| update-t3code-nightly $packages_dir $dry_run } }
     { name: "t3code-app-nightly", run: {|| update-t3code-app-nightly $packages_dir $dry_run } }
+    { name: "vork", run: {|| update-vork $packages_dir $dry_run } }
     { name: "wait-for-them", run: {|| update-rust-wait-for-them $root $packages_dir $dry_run } }
     { name: "zed", run: {|| update-zed $packages_dir $dry_run } }
     { name: "zed-preview", run: {|| update-zed-preview $packages_dir $dry_run } }
