@@ -92,18 +92,16 @@ def replace-version [content: string, version: string] {
   $content | str replace --regex 'version = "[^"]+"' $"version = \"($version)\""
 }
 
-def parse-key-hash [content: string, key: string] {
-  let pattern = '"' + $key + '" = "([^"]+)"'
-  parse-capture $content $pattern
-}
-
 def replace-key-hash [content: string, key: string, new_hash: string, block?: string] {
+  # Match `"key" = "hash"` across line breaks: a key long enough that the
+  # formatter wraps its value must still be updatable.
+  let pattern = ('"' + $key + '" =\s*"([^"]+)"')
   if $block == null {
-    let current = (parse-key-hash $content $key)
+    let current = (parse-capture $content $pattern)
     if ($current | is-empty) {
       fail $"Could not find keyed hash for \"($key)\""
     }
-    $content | str replace $"\"($key)\" = \"($current)\"" $"\"($key)\" = \"($new_hash)\""
+    $content | str replace --regex $pattern $"\"($key)\" = \"($new_hash)\""
   } else {
     # Scope the replacement to a named block (e.g. `platformToolsHashes`) so
     # we don't clobber other blocks that use the same keys (e.g. `hashes`).
@@ -112,11 +110,11 @@ def replace-key-hash [content: string, key: string, new_hash: string, block?: st
     if ($block_match | is-empty) {
       fail $"Could not find block \"($block)\""
     }
-    let current = (parse-capture $block_match ('"' + $key + '" = "([^"]+)"'))
+    let current = (parse-capture $block_match $pattern)
     if ($current | is-empty) {
       fail $"Could not find keyed hash for \"($key)\" in block \"($block)\""
     }
-    let updated_block = ($block_match | str replace $"\"($key)\" = \"($current)\"" $"\"($key)\" = \"($new_hash)\"")
+    let updated_block = ($block_match | str replace --regex $pattern $"\"($key)\" = \"($new_hash)\"")
     $content | str replace $block_match $updated_block
   }
 }
@@ -1915,15 +1913,37 @@ def update-ironclaw [packages_dir: string, dry_run: bool] {
 }
 
 def update-leptoskit [packages_dir: string, dry_run: bool] {
+  # `github-latest-tag` resolves `releases/latest`, which excludes drafts and
+  # prereleases. A release only becomes the pin once it is published (and its
+  # archives are uploaded), so a draft never leaks into the package.
   let tag = (github-latest-tag "leptoskit" "leptoskit")
   let latest_version = ($tag | str replace --regex '^v' '')
   let file = $"($packages_dir)/leptoskit/package.nix"
   let base = $"https://github.com/leptoskit/leptoskit/releases/download/($tag)"
-  let entries = [
-    { key: "aarch64-apple-darwin", url: $"($base)/leptoskit-aarch64-apple-darwin-($tag).tar.gz" }
-    { key: "aarch64-unknown-linux-musl", url: $"($base)/leptoskit-aarch64-unknown-linux-musl-($tag).tar.gz" }
-    { key: "x86_64-unknown-linux-musl", url: $"($base)/leptoskit-x86_64-unknown-linux-musl-($tag).tar.gz" }
+  let components = [
+    "leptoskit"
+    "leptoskit-cloud-control"
+    "leptoskit-cloud-notifications"
+    "leptoskit-cloud-platform"
+    "leptoskit-cloud-worker"
   ]
+  let targets = [
+    "aarch64-apple-darwin"
+    "aarch64-unknown-linux-musl"
+    "x86_64-unknown-linux-musl"
+  ]
+  let entries = (
+    $components
+    | each {|component|
+      $targets | each {|target|
+        {
+          key: $"($component)-($target)"
+          url: $"($base)/($component)-($target)-($tag).tar.gz"
+        }
+      }
+    }
+    | flatten
+  )
   update-versioned-keyed-hashes "leptoskit" $file $latest_version $entries $dry_run
 }
 
