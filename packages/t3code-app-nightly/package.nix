@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "0.1.17-nightly.20261213.6145";
+  version = "0.1.17-nightly.20261214.6183";
 
   # Upstream publishes the desktop app as a zipped bundle per architecture; the
   # CLI lives in `t3code-nightly` and both tracks release together.
@@ -25,7 +25,7 @@ stdenv.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/pingdotgg/t3code/releases/download/v${version}/${archive}";
-    hash = "sha256-7gkVaMEzw4YEStKcTRHafMKgBp/XVf8EAhxX97pMBxA=";
+    hash = "sha256-L4m5IgHMEeBB933LP20Ou2+r/lF02Y0f3jqoYQH9/50=";
   };
 
   nativeBuildInputs = [ unzip ];
