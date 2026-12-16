@@ -11,7 +11,7 @@
 }:
 
 let
-  version = "1.14.1";
+  version = "1.15.0";
 
   platformSuffix =
     {
@@ -22,8 +22,8 @@ let
       or (throw "rive-cli: unsupported platform ${stdenv.hostPlatform.system}");
 
   hashes = {
-    "macos-arm64" = "sha256-sLsBpWyJ3CN9DFZhPJwFYy1K9APPap/Aim+bxqLDJn0=";
-    "linux-x64" = "sha256-AXxnwRwhSBZe0cwqrueHqmcQdMBHE7U/4v6d99OEgEE=";
+    "macos-arm64" = "sha256-v5/hu96sW4SFOWmjz1/+fP8OENf8l4mcnL5DS0NNt3c=";
+    "linux-x64" = "sha256-QJN3cF07F7ufRDbExGoSiURTBA4v0NO++nH0TA1z4/w=";
   };
 in
 stdenv.mkDerivation {
