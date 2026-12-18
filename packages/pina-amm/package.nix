@@ -7,7 +7,7 @@
 }:
 
 let
-  version = "0.3.0";
+  version = "0.3.1";
 in
 rustPlatform.buildRustPackage {
   pname = "pina-amm";
@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage {
     owner = "pina-rs";
     repo = "amm";
     rev = "v${version}";
-    hash = "sha256-bKL+6JLuZfLhVEHBWGYFUlG1lXW9TuIUIneCHLSV62c=";
+    hash = "sha256-Y1Fd1LNmky/LuKo8mk1AMRDoyKDnOT+ZgpSWe0HrtSQ=";
   };
 
-  cargoHash = "sha256-GbwplcvKmbJtkQtPvAZl2JuzJVkQnu4uLeTaSUbnrvo=";
+  cargoHash = "sha256-3KNKxtBlLcAkp/MjbZzMLCjm1X4z39JLDnQOhXSbuwY=";
   buildAndTestSubdir = "crates/pina_amm_cli";
 
   nativeBuildInputs = [ pkg-config ];
