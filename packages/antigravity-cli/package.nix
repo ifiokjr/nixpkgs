@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "1.6.0";
+  version = "1.6.1";
 
   platformKey =
     {
@@ -19,16 +19,16 @@ let
 
   assets = {
     "darwin_arm64" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/darwin-arm/cli_mac_arm64.tar.gz";
-      hash = "sha512-JsZGfMs1+X2LI7Qv1Koq/mXZ36kIEmv7e44+9fWyDtTBm6pHGpwHjI6pz09oC5H6WqYUFLgl3L6B6VUFSz5qTQ==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/darwin-arm/cli_mac_arm64.tar.gz";
+      hash = "sha512-1SDzuCmGIT82sFIgzm/Uskm01BpaxrGN49uBYx15u7bPmWVQ6+dOfEbGOOEengGjrwWp2Vw3XfS+lWqsTJYeeA==";
     };
     "linux_amd64_musl" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/linux-x64-musl/cli_linux_x64_musl.tar.gz";
-      hash = "sha512-TSSkH6O62NudMDlp2yAE1r1byTknR8J9j+c58Ej8Wf+t5MZquXroSBSwfejWbr0c+XoHseCEZVUy2iSHrmw/vA==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-x64-musl/cli_linux_x64_musl.tar.gz";
+      hash = "sha512-MIP6OYGDHn1eIy54n78Q/o/okESPIjuKKRCZGEaQTMRjdgU10fhUZJ6pXhKZYRa0NcCG3Jz/Cwr1JBUW7QPNOg==";
     };
     "linux_arm64_musl" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.0-6289397793030144/linux-arm-musl/cli_linux_arm64_musl.tar.gz";
-      hash = "sha512-t2WCfpuMV9UFBJWcacJj25ThG6oPe+CMTO+CNSKiOKLiA94DEw18+1OjH0dWw820XQ10QM/NuDObu/9phBLgKQ==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-arm-musl/cli_linux_arm64_musl.tar.gz";
+      hash = "sha512-y1KtPEt6SIa0sxwGuISENoDQRKoYLSf0Xck6g+MY+JrbqS65X5d0fk7F5bHzRv2W3RlqBirW4pfl/ArJtndRNA==";
     };
   };
 in
