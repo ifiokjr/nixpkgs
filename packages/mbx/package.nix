@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "2.3.0";
+  version = "2.4.0";
   tag = "v${version}";
   system = stdenv.hostPlatform.system;
 
@@ -21,9 +21,9 @@ let
     .${system} or (throw "mbx: unsupported system ${system}");
 
   hashes = {
-    "aarch64-darwin" = "sha256-Z+f+H7e8mA87ZRoFGJ5jvMbzHl2py61LqMdxAhvuh1I=";
-    "x86_64-linux" = "sha256-XF/0YicGVm4QoyJn0wk7pjTBHudpm6s61gsSDLXRzHs=";
-    "aarch64-linux" = "sha256-z0WdHoKT2UKpjBNouNObndJkBQ9DPmu+2kUE0jo499Y=";
+    "aarch64-darwin" = "sha256-DmZtutFj44HAvn45Fw7TvY8TLyhN+wZLywpo7La5dcg=";
+    "x86_64-linux" = "sha256-iCyhyKL/6QAM6YBIvU84sIKZoUuEEw+wK5cuG5q64fU=";
+    "aarch64-linux" = "sha256-S76TubVpL0YaJixFWdOzp0WFk7El6PFVIXk5g7tISfY=";
   };
 in
 stdenv.mkDerivation {
