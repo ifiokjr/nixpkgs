@@ -2318,7 +2318,7 @@ def update-antigravity-cli [packages_dir: string, dry_run: bool] {
   }
 
   let manifest_base = "https://antigravity-cli-auto-updater-974169037036.us-central1.run.app/manifests"
-  let platforms = ["darwin_arm64" "linux_amd64_musl" "linux_arm64_musl"]
+  let platforms = ["darwin_arm64" "linux_amd64" "linux_arm64"]
 
   mut manifests = []
   for platform in $platforms {
