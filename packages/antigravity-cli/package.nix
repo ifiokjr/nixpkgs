@@ -6,29 +6,29 @@
 }:
 
 let
-  version = "1.6.1";
+  version = "1.6.2";
 
   platformKey =
     {
       "aarch64-darwin" = "darwin_arm64";
-      "x86_64-linux" = "linux_amd64_musl";
-      "aarch64-linux" = "linux_arm64_musl";
+      "x86_64-linux" = "linux_amd64";
+      "aarch64-linux" = "linux_arm64";
     }
     .${stdenv.hostPlatform.system}
       or (throw "antigravity-cli: unsupported platform ${stdenv.hostPlatform.system}");
 
   assets = {
     "darwin_arm64" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/darwin-arm/cli_mac_arm64.tar.gz";
-      hash = "sha512-1SDzuCmGIT82sFIgzm/Uskm01BpaxrGN49uBYx15u7bPmWVQ6+dOfEbGOOEengGjrwWp2Vw3XfS+lWqsTJYeeA==";
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/darwin-arm/cli_mac_arm64.tar.gz";
+      hash = "sha512-Os1DgZkEk66TgLeHDnZgLIXSir4AxjNbOwm+Gq8S3L63hM7d6k0q08mPKks8fu/M8OiAySNaWu7HuJq2Q2MOwA==";
     };
-    "linux_amd64_musl" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-x64-musl/cli_linux_x64_musl.tar.gz";
-      hash = "sha512-MIP6OYGDHn1eIy54n78Q/o/okESPIjuKKRCZGEaQTMRjdgU10fhUZJ6pXhKZYRa0NcCG3Jz/Cwr1JBUW7QPNOg==";
+    "linux_amd64" = {
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/linux-x64/cli_linux_x64.tar.gz";
+      hash = "sha512-l85taWwE+MyHGpIJfAQ+D50JIpiWOn7Cr42bX3LYPcK2LrsGf78quNTQa7q7kUCFBNv9JPk/VX/TnUAIjNrpcQ==";
     };
-    "linux_arm64_musl" = {
-      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.1-5833254750781440/linux-arm-musl/cli_linux_arm64_musl.tar.gz";
-      hash = "sha512-y1KtPEt6SIa0sxwGuISENoDQRKoYLSf0Xck6g+MY+JrbqS65X5d0fk7F5bHzRv2W3RlqBirW4pfl/ArJtndRNA==";
+    "linux_arm64" = {
+      url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.6.2-5702762789470208/linux-arm/cli_linux_arm64.tar.gz";
+      hash = "sha512-XFvfkBX7XfMnJuTnnYf/GXOSiBNSgZWPjHkpHisUQhKDpFTDkzYAzBHcDkvJBbxiED0J31tTBGYEr+qWijXQXQ==";
     };
   };
 in
