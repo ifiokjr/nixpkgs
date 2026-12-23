@@ -5,11 +5,11 @@
 }:
 
 let
-  version = "7.2.5.90525";
+  version = "7.3.0.93366";
 
   hashes = {
-    "aarch64" = "sha256-TCbr7YvSnOJYrJ2+Dysyf60KBzQkbqWIM5osxf0QUz4=";
-    "x86_64" = "sha256-F1DDFtFe1p2PyL/TcgssNmKRvSkUTWy3wAMs2bkhFMs=";
+    "aarch64" = "sha256-rzszTQw/McLZ6unPFGyh7GOCV6szbrF741nl1n0JRZ4=";
+    "x86_64" = "sha256-MciNVBDGKlHEBlAbnXT3L/IHHTrb98qBlPqdr2hr4dk=";
   };
 
   arch = if stdenv.isAarch64 then "aarch64" else "x86_64";

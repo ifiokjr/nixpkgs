@@ -7,16 +7,16 @@
 }:
 
 let
-  version = "0.68.0";
+  version = "0.69.0";
 
   # Rust target triple for the host platform, e.g. aarch64-apple-darwin.
   platformSuffix = stdenv.hostPlatform.rust.rustcTarget;
 
   hashes = {
-    "aarch64-apple-darwin" = "sha256-pdOaXV50glOlU6pi8pXGw5coeSeijl4yaR1/8u2gw5g=";
-    "x86_64-apple-darwin" = "sha256-sTZ/aUwTUKvK4TNwH3izvj/W6b62ZoGiLqC8rAzDSAg=";
-    "aarch64-unknown-linux-gnu" = "sha256-AELSaIvxVQJw3vSnnJaq7qE4YxgYy0q1SAEg8tUalCw=";
-    "x86_64-unknown-linux-gnu" = "sha256-MuK0hNc+3gu/ZKLPCHnEJZQiSX2K7E7mfUSN6a54Q9M=";
+    "aarch64-apple-darwin" = "sha256-iN6K/UD2UoUr9QYmIdXw1xqfK6w/xw5AojcqyWrT6us=";
+    "x86_64-apple-darwin" = "sha256-u3P02rgx8IQAX4BxPIlGyvNMEFogPwNdwlt3SRG08Ow=";
+    "aarch64-unknown-linux-gnu" = "sha256-2/lUXnpNnA2usOZqwJXD2d1Crriay5dsz5QtQeppJew=";
+    "x86_64-unknown-linux-gnu" = "sha256-HhCF6nhMFTAnvAFgs3/FMO++utMXURWPKoBjaE3iPjU=";
   };
 in
 stdenv.mkDerivation {
