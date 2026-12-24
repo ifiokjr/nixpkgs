@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "0.6.1";
+  version = "0.6.2";
 
   platformSuffix =
     {
@@ -16,8 +16,8 @@ let
     .${stdenv.hostPlatform.system} or (throw "Unsupported platform: ${stdenv.hostPlatform.system}");
 
   hashes = {
-    "linux" = "sha256-hM6AEUyCfKrEPqjHywqSFHqKkzoXg+Lcz796ud51kE4=";
-    "macos" = "sha256-/sqgAe91YTRdz8r9G5/sLuf1NoXi/Mf6lLIqMg68pbk=";
+    "linux" = "sha256-tYqvGkCuZvSCtHJt+hbU99/5AO2uaZLsB1GXKc6OcqE=";
+    "macos" = "sha256-f3poiuosIAl0+HDPvUc0ZjyKVBhroqUhJ55RaL8A4OQ=";
   };
 in
 stdenv.mkDerivation {
