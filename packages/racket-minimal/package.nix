@@ -9,16 +9,16 @@
 }:
 
 let
-  version = "9.3";
+  version = "9.4";
 
   arch = if stdenv.isAarch64 then "aarch64" else "x86_64";
   os = if stdenv.isDarwin then "macosx" else "linux-buster";
 
   hashes = {
-    "aarch64-macosx" = "sha256-k8SYxUgElFxTQSOV6ex7M8VoNPVBcQwrPhYRgr4MJnA=";
-    "x86_64-macosx" = "sha256-9CeUShPVMJfa1Y8m5idJt4g/+k5d1uhtzWIk4W5Xxq4=";
-    "aarch64-linux-buster" = "sha256-Ihofd7oRqwkOxf93xalav+H3LTuLh51pT8XYB1ZwFb4=";
-    "x86_64-linux-buster" = "sha256-j0abfpNkX8h2WURw2IR3Wq//doj1MP04voc/tExxymo=";
+    "aarch64-macosx" = "sha256-zUbkyPoepcWH8GY8swnC/bngsNB+FZPIuU1cVzpQIis=";
+    "x86_64-macosx" = "sha256-xlocVH7ldHgUhCO3eeY8QsfAaR/ZQRoOW+P7RRjxCWI=";
+    "aarch64-linux-buster" = "sha256-h6cRZpacLYS+usBJApkldzCw952+DyHK2PhnExE0nYc=";
+    "x86_64-linux-buster" = "sha256-ZzfVliFaDpSxbZZdBQgpBpNXyxwrrJZs0MlJG8+e/Q4=";
   };
 in
 stdenv.mkDerivation {
