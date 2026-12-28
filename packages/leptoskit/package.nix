@@ -5,7 +5,7 @@
 }:
 
 let
-  version = "0.5.1";
+  version = "0.5.2";
   tag = "v${version}";
   system = stdenv.hostPlatform.system;
 
@@ -45,33 +45,33 @@ let
   # pinned: the updater resolves `releases/latest`, which skips drafts and
   # prereleases, so a tag cannot be pinned before its assets are public.
   hashes = {
-    "leptoskit-aarch64-apple-darwin" = "sha256-ljaX62y3Lk7Q2y366iRWwJXG60OzuG4ilzvlZDg42cA=";
-    "leptoskit-aarch64-unknown-linux-musl" = "sha256-a/nwU395a9VPT5swBq0DqKsTHLNZ1o8+/gaTbKgG8JM=";
-    "leptoskit-x86_64-unknown-linux-musl" = "sha256-Q2xMDlxRH8Uc+bt0JwPFZy3nd1TtGrIEtBe2TzZk028=";
+    "leptoskit-aarch64-apple-darwin" = "sha256-AiWRF8J+neBtfqr3L/P6yerORMnRpROJuvDjDJkDU0o=";
+    "leptoskit-aarch64-unknown-linux-musl" = "sha256-ThNmZV0ajSMi8/kw/YjAiE5fyA47K8WrXIl1Ha7xIrs=";
+    "leptoskit-x86_64-unknown-linux-musl" = "sha256-JZaoj4jNQ01b7WQIsHAKKl6thMZdQFBGESSL3DqOLME=";
     "leptoskit-cloud-control-aarch64-apple-darwin" =
-      "sha256-bjKq5TijP74WHBg0DD2PH3y32yV+G21pUtdOTmEf/p4=";
+      "sha256-kr6Nuo0MqEnw+7yjYzseVpCEBhwqbn6BNqkmlUxfaus=";
     "leptoskit-cloud-control-aarch64-unknown-linux-musl" =
-      "sha256-X8hZ0w4rkfyVUac+U55YDC7emvmoO7EFP1tjirC2QSI=";
+      "sha256-wmNbRADj7ju8+r0UbNAr1NV4sgA9R+9L4tEU6UITc5c=";
     "leptoskit-cloud-control-x86_64-unknown-linux-musl" =
-      "sha256-bar+xT5PsMJ25PjahLeWstQ0DxgDKF6LgBd0hNmleDs=";
+      "sha256-p7XuRnfQLrVdu8RnZEeYVKW2hnfaiNLd4R2qt1wMtvw=";
     "leptoskit-cloud-notifications-aarch64-apple-darwin" =
-      "sha256-OmYnE9ut4zE4msUegYk4WVceAHgB4nLXFP/LrPIcSU4=";
+      "sha256-7pOrHjP1KGHkIyqIvkuZzkbUE4zh7pR2+HpgqjL6MSw=";
     "leptoskit-cloud-notifications-aarch64-unknown-linux-musl" =
-      "sha256-avWoBGAErPPVhkZ9JDVPmyAIGVkuOs4sGYNTGKcgibU=";
+      "sha256-v7UeKJHX5iuxJ8E/QZp3ykwUa9XnjBy3icDebBufXhk=";
     "leptoskit-cloud-notifications-x86_64-unknown-linux-musl" =
-      "sha256-gi1LV2/j2OihBgN2H8S1T9V9b6pH5fs6XRDREJ85EGE=";
+      "sha256-/m/XmPLd+3Qyh+dXnlJz60LwlRzVuUiJ1SlLkRoy3JY=";
     "leptoskit-cloud-platform-aarch64-apple-darwin" =
-      "sha256-mPAEWi3bHEC6yLTIhgvqvGjtdLvmGtZdceOfHEUApLo=";
+      "sha256-w18oI1evBOcVGPjpe+Sa4MIS8GsZD18vXvWwb19WMf8=";
     "leptoskit-cloud-platform-aarch64-unknown-linux-musl" =
-      "sha256-83skiyXeIEWYSx2ahbzVVUoNXb00iAM/JgHOJO4fHLw=";
+      "sha256-lcP5D+C61zIlvWw4YWUiHVUhZyVcf1QBc2QkK3Lg+pM=";
     "leptoskit-cloud-platform-x86_64-unknown-linux-musl" =
-      "sha256-cSRcyZviBBoVC81KVbOwGT5qLcczhe/XH4XJyiKmq4A=";
+      "sha256-F6sZt0hNwyoiSU2HimPqoZQOwJFsbwEkBw8Bt1h9UXY=";
     "leptoskit-cloud-worker-aarch64-apple-darwin" =
-      "sha256-8FS9Fet28CCadDLdU6BKevdPGscaiitOqphuTi8rIFE=";
+      "sha256-0mTb3kqdzWD6JckmvwaN/ucvyCnGaZyRnv7AQtFp/yo=";
     "leptoskit-cloud-worker-aarch64-unknown-linux-musl" =
-      "sha256-4mk1xN+AMkrOE0GdmoMNsv+ivXhgHmCBvFT9hID91Uk=";
+      "sha256-Y2zcG01TCcP2thFOQCCwSqfgagU59qisOv0NhTDyUaU=";
     "leptoskit-cloud-worker-x86_64-unknown-linux-musl" =
-      "sha256-O+MGHDN2w5q7/mxLH0lqhJTExX19ohStx06ngCXzKhU=";
+      "sha256-jNf0O9igb7gR0AwzQCqaUUfXfRO0M0NVtpEK+x0a4HY=";
   };
 
   archives = map (
