@@ -1858,12 +1858,17 @@ def update-rust-dylint [packages_dir: string, dry_run: bool] {
 }
 
 def update-knope [packages_dir: string, dry_run: bool] {
-  let tag = (github-latest-tag "knope-dev" "knope")
-  let latest_version = if ($tag | str starts-with "knope/v") {
-    $tag | str replace "knope/v" ""
-  } else {
-    $tag | str replace --regex '^v' ''
-  }
+  let required = [
+    "knope-aarch64-apple-darwin.tgz"
+    "knope-x86_64-apple-darwin.tgz"
+    "knope-aarch64-unknown-linux-musl.tgz"
+    "knope-x86_64-unknown-linux-musl.tgz"
+  ]
+  # The knope monorepo also publishes crate releases (e.g. config/v*,
+  # versioning/v*) with no CLI binaries; restrict to knope/v* releases that
+  # have all platform archives uploaded.
+  let tag = (github-latest-release-tag-with-prefix "knope-dev" "knope" "knope/v" $required)
+  let latest_version = ($tag | str replace "knope/v" "")
   let file = $"($packages_dir)/knope/package.nix"
   let entries = [
     { key: "aarch64-apple-darwin", url: $"https://github.com/knope-dev/knope/releases/download/knope/v($latest_version)/knope-aarch64-apple-darwin.tgz" }
