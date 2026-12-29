@@ -106,7 +106,6 @@
         racket-minimal = pkgs.callPackage ./packages/racket-minimal/package.nix { };
         rive-cli = pkgs.callPackage ./packages/rive-cli/package.nix { };
         sbpf-linker = pkgs.callPackage ./packages/sbpf-linker/package.nix { };
-        sculta = pkgs.callPackage ./packages/sculta/package.nix { };
         simbox = pkgs.callPackage ./packages/simbox/package.nix { };
         serverpod_cli-3 = pkgs.callPackage ./packages/serverpod_cli-3/package.nix { };
         serverpod_cli-4 = pkgs.callPackage ./packages/serverpod_cli-4/package.nix { };

@@ -2418,20 +2418,6 @@ def update-sbpf-linker [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "sbpf-linker" $file $latest_version $entries $dry_run
 }
 
-def update-sculta [packages_dir: string, dry_run: bool] {
-  let latest_version = (github-latest-tag "wrong-nebula" "sculta" | str replace --regex '^v' '')
-  let file = $"($packages_dir)/sculta/package.nix"
-  let base = $"https://github.com/wrong-nebula/sculta/releases/download/v($latest_version)"
-  let entries = [
-    { key: "aarch64-darwin", url: $"($base)/sculta-macos-aarch64.tar.gz" }
-    { key: "x86_64-linux", url: $"($base)/sculta-linux-x86_64-musl.tar.gz" }
-    { key: "aarch64-linux", url: $"($base)/sculta-linux-aarch64-musl.tar.gz" }
-  ]
-  # package.nix keys both `asset` and `hashes` by system, so the rewrite has to
-  # be scoped to the `hashes` block.
-  update-versioned-keyed-hashes "sculta" $file $latest_version $entries $dry_run "hashes"
-}
-
 def update-simbox [packages_dir: string, dry_run: bool] {
   let latest_version = (github-latest-tag "leptoskit" "simbox" | str replace --regex '^v' '')
   let file = $"($packages_dir)/simbox/package.nix"
@@ -2591,7 +2577,6 @@ def main [
     { name: "racket-minimal", run: {|| update-racket $packages_dir $dry_run } }
     { name: "rive-cli", run: {|| update-rive-cli $packages_dir $dry_run } }
     { name: "sbpf-linker", run: {|| update-sbpf-linker $packages_dir $dry_run } }
-    { name: "sculta", run: {|| update-sculta $packages_dir $dry_run } }
     { name: "simbox", run: {|| update-simbox $packages_dir $dry_run } }
     { name: "serverpod_cli-3", run: {|| update-serverpod-cli-3 $packages_dir $dry_run } }
     { name: "serverpod_cli-4", run: {|| update-serverpod-cli-4 $packages_dir $dry_run } }
