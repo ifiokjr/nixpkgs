@@ -6,13 +6,13 @@
 
 buildDartApplication (finalAttrs: {
   pname = "melos";
-  version = "8.10.1";
+  version = "8.11.1";
 
   src = fetchFromGitHub {
     owner = "invertase";
     repo = "melos";
     tag = "melos-v${finalAttrs.version}";
-    hash = "sha256-nkJM6265dXO86rVNwWb7f6PQm7SCTC+rOtruTEfdU5o=";
+    hash = "sha256-8HvoDYthFxeg7DEWsbqCKv3l0b7+EebWGEkbvXhMq8g=";
   };
 
   patches = [
@@ -25,12 +25,6 @@ buildDartApplication (finalAttrs: {
     substituteInPlace packages/melos/bin/melos.dart \
       --replace-fail '@out@' "$out" \
       --replace-fail '@version@' '${finalAttrs.version}'
-    substituteInPlace packages/melos/lib/src/common/utils.dart \
-      --replace-fail "final melosPackageFileUri = await Isolate.resolvePackageUri(melosPackageUri);" "return \"$out\";"
-    substituteInPlace packages/melos/lib/src/common/utils.dart \
-      --replace-fail "return p.normalize('\''${melosPackageFileUri!.toFilePath()}/../..');" " "
-    mkdir --parents $out
-    cp --recursive packages/melos/templates $out/
   '';
 
   doInstallCheck = true;

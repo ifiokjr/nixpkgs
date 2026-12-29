@@ -381,7 +381,9 @@ jobs:
         include:
           - project: monochange
             repository: monochange/monochange
-            command: pnpm install --frozen-lockfile
+            # Upstream postinstall runs built output (bin/postinstall.js) not
+            # checked into git; upstream CI installs with --ignore-scripts.
+            command: pnpm install --frozen-lockfile --ignore-scripts
     steps:
       - name: 📥 checkout repository
         uses: actions/checkout@v4

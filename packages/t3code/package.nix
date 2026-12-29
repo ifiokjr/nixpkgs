@@ -8,15 +8,15 @@
   # Keyed by the upstream release asset suffix; the updater rewrites this
   # record alongside `version`.
   t3codeHashes ? {
-    "darwin-arm64" = "sha256-YC/V53UV4w8EyfGwi34upvShzYoytPN10NZp3QMPjOw=";
-    "linux-arm64" = "sha256-FuPyLcrQoyY9jIkIlhqwhafM38vGmr2UAPJip97w+TE=";
-    "linux-x64" = "sha256-v09ftCfMxE2YD2eIQlL+vI809ZAqwHc0wcrCsrM/My4=";
+    "darwin-arm64" = "sha256-h/hNL8zm3cO62jNzuzL6whaJIxCmt+iJH28svkCQ8m0=";
+    "linux-arm64" = "sha256-LKcEN/o+WrAdsMn5eo1KjpzV93SBVSKBZTbxum7Qm7U=";
+    "linux-x64" = "sha256-8OEXyh/ZMZphYdtDL5nbf1HvJtWeHv213TAB6rl/dbI=";
   },
 }:
 
 let
   pname = if channel == "nightly" then "t3code-nightly" else "t3code";
-  version = "0.1.17";
+  version = "0.1.18";
   resolvedVersion = if overrideVersion == null then version else overrideVersion;
 
   # Upstream ships no Intel macOS CLI archive; the desktop app is the supported
@@ -40,7 +40,21 @@ stdenv.mkDerivation {
     hash = t3codeHashes.${assetSuffix} or lib.fakeHash;
   };
 
-  sourceRoot = "t3-${resolvedVersion}-${assetSuffix}";
+  # Linux archives unpack to `t3-<assetSuffix>` (since 0.1.18) while macOS
+  # archives unpack to `t3-<version>-<assetSuffix>`; accept whichever directory
+  # is present.
+  setSourceRoot = ''
+    for candidate in "t3-${resolvedVersion}-${assetSuffix}" "t3-${assetSuffix}"; do
+      if [ -d "$candidate" ]; then
+        sourceRoot="$candidate"
+        break
+      fi
+    done
+    if [ -z "''${sourceRoot:-}" ]; then
+      echo "t3code: expected unpacked directory t3-${resolvedVersion}-${assetSuffix} or t3-${assetSuffix}" >&2
+      exit 1
+    fi
+  '';
 
   dontConfigure = true;
   dontBuild = true;
