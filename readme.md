@@ -31,6 +31,7 @@ Additional Nix packages not yet available in [nixpkgs](https://github.com/NixOS/
 | [cargo-interactive-update](#cargo-interactive-update)                                                | <!-- {~v_cargo_interactive_update:"{{ v.cargo_interactive_update }}"} -->0.6.2<!-- {/v_cargo_interactive_update} --> | linux, macos               | A cargo extension to update direct dependencies interactively                           |
 | [codex-cli](#codex-cli)                                                                              | <!-- {~v_codex_cli:"{{ v.codex_cli }}"} -->0.180.0<!-- {/v_codex_cli} -->                                            | linux, macos               | OpenAI Codex CLI - AI coding assistant for the terminal                                 |
 | [deno](#deno)                                                                                        | <!-- {~v_deno:"{{ v.deno }}"} -->2.9.10<!-- {/v_deno} -->                                                            | linux, macos               | A modern runtime for JavaScript and TypeScript (with SHA-256SUMS verification)          |
+| [devenv](#devenv)                                                                                    | <!-- {~v_devenv:"{{ v.devenv }}"} -->2.5.0<!-- {/v_devenv} -->                                                       | linux, macos (arm64)       | Fast, Declarative, Reproducible, and Composable Developer Environments                  |
 | [flutter-launcher-icons](#flutter_launcher_icons), [flutter_launcher_icons](#flutter_launcher_icons) | <!-- {~v_flutter_launcher_icons:"{{ v.flutter_launcher_icons }}"} -->0.14.4<!-- {/v_flutter_launcher_icons} -->      | linux, macos               | Generate launcher icons for Flutter apps                                                |
 | [flutter-native-splash](#flutter_native_splash), [flutter_native_splash](#flutter_native_splash)     | <!-- {~v_flutter_native_splash:"{{ v.flutter_native_splash }}"} -->2.4.8<!-- {/v_flutter_native_splash} -->          | linux, macos               | Generate native splash screens for Flutter apps                                         |
 | [dylint](#dylint)                                                                                    | <!-- {~v_dylint:"{{ v.dylint }}"} -->6.8.0<!-- {/v_dylint} -->                                                       | linux, macos               | Dylint tools for running Rust lints and building Dylint libraries                       |
@@ -404,6 +405,17 @@ A modern runtime for JavaScript and TypeScript. Installs the official pre-built 
 - **License:** MIT
 - **Source:** <https://github.com/denoland/deno>
 - **Homepage:** <https://deno.com/>
+
+### devenv
+
+Fast, declarative, reproducible, and composable developer environments. Pre-built binary packaged from upstream's `devenv-static` flake output so updating stays fast instead of recompiling Nix's C/C++ libraries and Rust workspace.
+
+Upstream publishes no release tarballs on GitHub releases, so [`build-devenv-prebuilt.yml`](.github/workflows/build-devenv-prebuilt.yml) fetches each version's static build (using `devenv.cachix.org` when cached) and attaches the archives to this repo's `prebuilt/devenv/<version>` release. `scripts/update` triggers the workflow when upstream tags a new version, and the workflow rewrites the package's version and hashes once the release exists.
+
+- **Binary:** `devenv`
+- **License:** Apache-2.0
+- **Source:** <https://github.com/cachix/devenv>
+- **Homepage:** <https://devenv.sh/>
 
 ### dylint
 

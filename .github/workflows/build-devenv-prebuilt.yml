@@ -1,0 +1,337 @@
+name: Build devenv Prebuilt Binary
+
+# cachix/devenv publishes no release tarballs on GitHub releases, and building
+# it from source compiles Nix's C/C++ libraries, libghostty-vt, and the Rust
+# workspace. Upstream already builds and caches `devenv-static` on
+# devenv.cachix.org for every v* tag across Linux (x86_64/aarch64) and macOS
+# (aarch64). This workflow fetches that build (falling back to building from
+# source on cache miss), copies its real unwrapped binaries and portable share
+# files, verifies they are relocatable, smoke-tests them, and attaches the
+# archives to the `prebuilt/<package>/<version>` release that
+# packages/<package>/package.nix fetches.
+#
+# - workflow_dispatch (run by scripts/update when upstream tags a new version)
+#   builds, publishes the release, and optionally rewrites package.nix.
+# - pull_request runs touching this workflow build and smoke-test every target
+#   for the version in package.nix without publishing anything.
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Package to build"
+        required: true
+        type: choice
+        options:
+          - devenv
+      version:
+        description: "Version to build (without v prefix, e.g. 2.5.0)"
+        required: true
+        type: string
+      update-package:
+        description: "Update package.nix after building (for automated updates)"
+        required: false
+        type: boolean
+        default: false
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/build-devenv-prebuilt.yml
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    name: Prepare build
+    runs-on: ubuntu-latest
+    outputs:
+      package: ${{ steps.config.outputs.package }}
+      repo: ${{ steps.config.outputs.repo }}
+      version: ${{ steps.config.outputs.version }}
+      ref: ${{ steps.config.outputs.ref }}
+      tag: ${{ steps.config.outputs.tag }}
+    steps:
+      - name: Checkout nixpkgs repo
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure package
+        id: config
+        env:
+          PACKAGE: ${{ inputs.package || 'devenv' }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+
+          case "${PACKAGE}" in
+            devenv) REPO="cachix/devenv" ;;
+            *) echo "::error::unknown package ${PACKAGE}"; exit 1 ;;
+          esac
+
+          # Pull requests have no inputs: build what package.nix pins.
+          if [ -z "${VERSION}" ]; then
+            VERSION=$(sed -n 's/.*version = "\([^"]*\)".*/\1/p' "packages/${PACKAGE}/package.nix" | head -n1)
+          fi
+          if ! [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::unexpected version '${VERSION}'"
+            exit 1
+          fi
+
+          {
+            echo "package=${PACKAGE}"
+            echo "repo=${REPO}"
+            echo "version=${VERSION}"
+            echo "ref=v${VERSION}"
+            echo "tag=prebuilt/${PACKAGE}/${VERSION}"
+          } >> "$GITHUB_OUTPUT"
+          echo "Building ${PACKAGE} ${VERSION} (${REPO} @ v${VERSION})"
+
+  build:
+    name: Build ${{ matrix.target }}
+    needs: prepare
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            system: x86_64-linux
+            os: ubuntu-latest
+          - target: aarch64-unknown-linux-gnu
+            system: aarch64-linux
+            os: ubuntu-24.04-arm
+          - target: aarch64-apple-darwin
+            system: aarch64-darwin
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PACKAGE: ${{ needs.prepare.outputs.package }}
+      REPO: ${{ needs.prepare.outputs.repo }}
+      REF: ${{ needs.prepare.outputs.ref }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+      SYSTEM: ${{ matrix.system }}
+      TARGET: ${{ matrix.target }}
+    steps:
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build devenv-static
+        run: |
+          set -euo pipefail
+          out=$(nix build -L --no-link --print-out-paths \
+            --extra-substituters "https://devenv.cachix.org https://cachix.cachix.org" \
+            --extra-trusted-public-keys "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw= cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM=" \
+            "github:${REPO}/${REF}#packages.${SYSTEM}.devenv-static")
+          echo "Built store path: ${out}"
+
+          # Upstream wrapDevenv wraps devenv and devenv-run-tests with
+          # makeBinaryWrapper (leaving the real binaries at .<name>-wrapped)
+          # and copies devenv-proxy and secretspec unwrapped.
+          mkdir -p dist/bin
+          install -m755 "${out}/bin/.devenv-wrapped" dist/bin/devenv
+          install -m755 "${out}/bin/.devenv-run-tests-wrapped" dist/bin/devenv-run-tests
+          install -m755 "${out}/bin/devenv-proxy" dist/bin/devenv-proxy
+          install -m755 "${out}/bin/secretspec" dist/bin/secretspec
+
+          # Copy portable manpages and shell completions. Store-path-specific
+          # hooks (fish vendor_conf.d, nushell vendor/autoload) are regenerated
+          # in packages/devenv/package.nix against $out/bin/devenv.
+          for subdir in man bash-completion fish/vendor_completions.d zsh/site-functions; do
+            if [ -d "${out}/share/${subdir}" ]; then
+              mkdir -p "dist/share/${subdir}"
+              cp -R "${out}/share/${subdir}/." "dist/share/${subdir}/"
+            fi
+          done
+          if [ -d dist/share ] && grep -rn '/nix/store/' dist/share; then
+            echo "::error::unexpected /nix/store reference in packaged share files"
+            exit 1
+          fi
+
+          curl -fsSL "https://raw.githubusercontent.com/${REPO}/${REF}/LICENSE" -o dist/LICENSE
+
+          for bin in dist/bin/devenv dist/bin/devenv-run-tests dist/bin/devenv-proxy dist/bin/secretspec; do
+            file "${bin}"
+            if [ "${{ runner.os }}" = "Linux" ]; then
+              ldd "${bin}" || true
+              if readelf -l "${bin}" | grep -q 'INTERP'; then
+                echo "::error::${bin} has a dynamic interpreter (not static/relocatable)"
+                readelf -l "${bin}" | grep -A1 'INTERP'
+                exit 1
+              fi
+              if readelf -d "${bin}" 2>/dev/null | grep -q 'NEEDED'; then
+                echo "::error::${bin} has dynamic library dependencies"
+                readelf -d "${bin}" | grep 'NEEDED'
+                exit 1
+              fi
+            else
+              # Upstream Darwin devenv-proxy links libiconv from /nix/store;
+              # rewrite it to macOS's system libiconv and ad-hoc re-sign so the
+              # archive is relocatable off-store.
+              changed=false
+              while IFS= read -r libiconv_ref; do
+                if [ -n "${libiconv_ref}" ]; then
+                  echo "Rewriting ${libiconv_ref} -> /usr/lib/libiconv.2.dylib in ${bin}"
+                  chmod u+w "${bin}"
+                  install_name_tool -change "${libiconv_ref}" /usr/lib/libiconv.2.dylib "${bin}"
+                  changed=true
+                fi
+              done < <(otool -L "${bin}" | awk '/\/nix\/store\/.*libiconv\.2\.dylib/ { print $1 }')
+              if [ "${changed}" = true ]; then
+                codesign --force --sign - "${bin}"
+              fi
+              otool -L "${bin}"
+              if otool -L "${bin}" | grep -q '/nix/store/'; then
+                echo "::error::${bin} links against /nix/store"
+                exit 1
+              fi
+            fi
+          done
+
+      - name: Smoke test
+        run: |
+          set -euo pipefail
+          version_out=$(./dist/bin/devenv --version)
+          echo "${version_out}"
+          if ! grep -qF "${VERSION}" <<< "${version_out}"; then
+            echo "::error::expected devenv version '${VERSION}', got '${version_out}'"
+            exit 1
+          fi
+          test_version_out=$(./dist/bin/devenv-run-tests --version)
+          echo "${test_version_out}"
+          if ! grep -qF "${VERSION}" <<< "${test_version_out}"; then
+            echo "::error::expected devenv-run-tests version '${VERSION}', got '${test_version_out}'"
+            exit 1
+          fi
+          ./dist/bin/devenv-proxy --help > /dev/null
+          ./dist/bin/secretspec --help > /dev/null
+
+      - name: Package
+        run: |
+          set -euo pipefail
+          archive="${PACKAGE}-${TARGET}.tar.gz"
+          tar -czf "${archive}" -C dist .
+          shasum -a 256 "${archive}" > "${archive}.sha256"
+          cat "${archive}.sha256"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.prepare.outputs.package }}-${{ matrix.target }}
+          path: |
+            *.tar.gz
+            *.sha256
+          if-no-files-found: error
+
+  release:
+    name: Create release and upload binaries
+    needs: [prepare, build]
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: List artifacts
+        run: find artifacts -type f | sort
+
+      - name: Create release and upload
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: ${{ needs.prepare.outputs.package }} ${{ needs.prepare.outputs.version }}
+          body: |
+            Prebuilt binaries for ${{ needs.prepare.outputs.package }} ${{ needs.prepare.outputs.version }}, built from https://github.com/${{ needs.prepare.outputs.repo }}/tree/${{ needs.prepare.outputs.ref }}.
+
+            ## Platforms
+            - aarch64-apple-darwin (macOS ARM)
+            - aarch64-unknown-linux-gnu (Linux ARM, static)
+            - x86_64-unknown-linux-gnu (Linux x86, static)
+
+            ## Usage
+            These binaries are built automatically for use with Nix packages.
+          files: |
+            artifacts/**/*.tar.gz
+            artifacts/**/*.sha256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  update-package:
+    name: Update package.nix
+    needs: [prepare, release]
+    if: github.event_name == 'workflow_dispatch' && inputs.update-package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout nixpkgs repo
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Get release hashes and update package.nix
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PACKAGE: ${{ needs.prepare.outputs.package }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          FILE="packages/${PACKAGE}/package.nix"
+
+          echo "Fetching hashes for ${TAG}..."
+          ASSETS=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}" --jq '.assets[].name')
+
+          sed -i "s/version = \"[^\"]*\"/version = \"${VERSION}\"/" "${FILE}"
+
+          for PLATFORM in aarch64-apple-darwin aarch64-unknown-linux-gnu x86_64-unknown-linux-gnu; do
+            ASSET_NAME="${PACKAGE}-${PLATFORM}.tar.gz"
+            if ! grep -qxF "${ASSET_NAME}" <<< "${ASSETS}"; then
+              echo "::error::${ASSET_NAME} missing from ${TAG}"
+              exit 1
+            fi
+            URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${ASSET_NAME}"
+            echo "Computing hash for ${PLATFORM}..."
+            PREFETCH_HASH=$(nix-prefetch-url "${URL}" 2>/dev/null)
+            HASH=$(nix hash to-sri --type sha256 "${PREFETCH_HASH}" 2>/dev/null)
+            echo "${PLATFORM}: ${HASH}"
+
+            sed -i -E "s@\"${PLATFORM}\" = (\"sha256-[^\"]*\"|lib\.fakeHash)@\"${PLATFORM}\" = \"${HASH}\"@" "${FILE}"
+            if ! grep -qF "\"${PLATFORM}\" = \"${HASH}\"" "${FILE}"; then
+              echo "::error::failed to update hash for ${PLATFORM} in ${FILE}"
+              exit 1
+            fi
+          done
+
+          echo "Updated ${FILE}"
+
+      - name: Commit and push changes
+        env:
+          PACKAGE: ${{ needs.prepare.outputs.package }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if [ -n "$(git diff --name-only)" ]; then
+            git add -A
+            git commit -m "chore(${PACKAGE}): update to ${VERSION}"
+            git push
+          else
+            echo "No changes detected."
+          fi
