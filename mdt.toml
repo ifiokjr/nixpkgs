@@ -20,6 +20,7 @@ v = { command = "./scripts/versions", format = "json", watch = [
 	"packages/cargo-interactive-update/package.nix",
 	"packages/codex-cli/package.nix",
 	"packages/deno/package.nix",
+	"packages/devenv/package.nix",
 	"packages/flutter_launcher_icons/package.nix",
 	"packages/flutter_native_splash/package.nix",
 	"packages/godot/package.nix",

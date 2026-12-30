@@ -3,7 +3,7 @@
 #
 # The script covers:
 # - Flake inputs (nix flake update → flake.lock)
-# - Prebuilt packages built by this repo's CI (ccase, cargo-clean-all, swift-format, etc.)
+# - Prebuilt packages built by this repo's CI (ccase, cargo-clean-all, devenv, swift-format, etc.)
 # - Versioned GitHub release packages (agave, codex-cli, deno, godot, kani, mbx, mdt, monochange, ollama, openbudget, sbpf-linker, solana-verify, surfpool, zed, etc.)
 # - Versioned vendor-manifest packages (antigravity-cli, rive-cli)
 # - Homebrew-cask versioned packages (gpg-suite, nordvpn, zoom)
@@ -2064,10 +2064,12 @@ def update-rolling-steam [packages_dir: string, dry_run: bool] {
 # Prebuilt binary packages
 # These packages use binaries built by our CI and hosted in this repo.
 # Instead of updating hashes directly, we trigger the workflow that builds them:
-# build-rust-prebuilt for Rust crates, build-swift-prebuilt for Swift tools.
+# build-rust-prebuilt for Rust crates, build-swift-prebuilt for Swift tools,
+# build-devenv-prebuilt for devenv.
 
-const PREBUILT_PACKAGES = ["ccase" "pina" "cargo-clean-all" "cargo-interactive-update" "swift-format"]
+const PREBUILT_PACKAGES = ["ccase" "devenv" "pina" "cargo-clean-all" "cargo-interactive-update" "swift-format"]
 const SWIFT_PREBUILT_PACKAGES = ["swift-format"]
+const DEVENV_PREBUILT_PACKAGES = ["devenv"]
 
 def is-prebuilt-package [package: string] {
   $PREBUILT_PACKAGES | any {|p| $p == $package }
@@ -2076,6 +2078,8 @@ def is-prebuilt-package [package: string] {
 def prebuilt-workflow [package: string] {
   if ($SWIFT_PREBUILT_PACKAGES | any {|p| $p == $package }) {
     "build-swift-prebuilt.yml"
+  } else if ($DEVENV_PREBUILT_PACKAGES | any {|p| $p == $package }) {
+    "build-devenv-prebuilt.yml"
   } else {
     "build-rust-prebuilt.yml"
   }
@@ -2553,6 +2557,15 @@ def update-prebuilt-ccase [packages_dir: string, dry_run: bool] {
   update-prebuilt-package $packages_dir "ccase" $latest_version "stringcase" "ccase" $dry_run
 }
 
+# devenv publishes v-prefixed release tags with no binary assets; the
+# build-devenv-prebuilt workflow packages upstream's cached
+# devenv-static-unwrapped output into prebuilt/devenv/<version>.
+def update-prebuilt-devenv [packages_dir: string, dry_run: bool] {
+  let tag = (github-latest-stable-tag "cachix" "devenv")
+  let latest_version = ($tag | str replace --regex '^v' '')
+  update-prebuilt-package $packages_dir "devenv" $latest_version "cachix" "devenv" $dry_run
+}
+
 # swift-format tags are bare versions (604.0.0); releases/latest skips the
 # dated prerelease tags upstream also publishes.
 def update-prebuilt-swift-format [packages_dir: string, dry_run: bool] {
@@ -2653,6 +2666,7 @@ def main [
     { name: "codex-cli", run: {|| update-codex $packages_dir $dry_run } }
     { name: "dapp-store", run: {|| update-dapp-store $packages_dir $dry_run } }
     { name: "deno", run: {|| update-deno $packages_dir $dry_run } }
+    { name: "devenv", run: {|| update-prebuilt-devenv $packages_dir $dry_run } }
     { name: "dotnet-sdk", run: {|| update-dotnet $packages_dir $dry_run } }
     { name: "dylint", run: {|| update-dylint $packages_dir $dry_run } }
     { name: "godot", run: {|| update-godot $packages_dir $dry_run } }

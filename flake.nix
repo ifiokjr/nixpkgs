@@ -60,6 +60,7 @@
         codex-cli = pkgs.callPackage ./packages/codex-cli/package.nix { };
         dapp-store = pkgs.callPackage ./packages/dapp-store/package.nix { };
         deno = pkgs.callPackage ./packages/deno/package.nix { };
+        devenv = pkgs.callPackage ./packages/devenv/package.nix { };
         dotnet-sdk = pkgs.callPackage ./packages/dotnet-sdk/package.nix { };
         dylint = pkgs.callPackage ./packages/dylint/package.nix { };
         flutter_launcher_icons = pkgs.callPackage ./packages/flutter_launcher_icons/package.nix { };
