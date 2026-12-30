@@ -2559,7 +2559,7 @@ def update-prebuilt-ccase [packages_dir: string, dry_run: bool] {
 
 # devenv publishes v-prefixed release tags with no binary assets; the
 # build-devenv-prebuilt workflow packages upstream's cached
-# devenv-static-unwrapped output into prebuilt/devenv/<version>.
+# devenv-static output into prebuilt/devenv/<version>.
 def update-prebuilt-devenv [packages_dir: string, dry_run: bool] {
   let tag = (github-latest-stable-tag "cachix" "devenv")
   let latest_version = ($tag | str replace --regex '^v' '')

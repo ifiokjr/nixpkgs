@@ -408,7 +408,7 @@ A modern runtime for JavaScript and TypeScript. Installs the official pre-built 
 
 ### devenv
 
-Fast, declarative, reproducible, and composable developer environments. Pre-built binary packaged from upstream's `devenv-static-unwrapped` flake output so updating stays fast instead of recompiling Nix's C/C++ libraries and Rust workspace.
+Fast, declarative, reproducible, and composable developer environments. Pre-built binary packaged from upstream's `devenv-static` flake output so updating stays fast instead of recompiling Nix's C/C++ libraries and Rust workspace.
 
 Upstream publishes no release tarballs on GitHub releases, so [`build-devenv-prebuilt.yml`](.github/workflows/build-devenv-prebuilt.yml) fetches each version's static build (using `devenv.cachix.org` when cached) and attaches the archives to this repo's `prebuilt/devenv/<version>` release. `scripts/update` triggers the workflow when upstream tags a new version, and the workflow rewrites the package's version and hashes once the release exists.
 
