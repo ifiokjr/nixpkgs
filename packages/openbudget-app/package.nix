@@ -34,12 +34,12 @@ let
     "x86_64-unknown-linux-gnu" = "sha256-S6aCv8Icgs/pHxztBaXC+UA/2E9AtzUHejcEMoHayhk=";
   };
 
-  # Where the app keeps its own copy of the `openbudget` command.
-  bundledCommand =
+  # The app's own copy of the `openbudget` command, as the install check runs it.
+  checkedCommand =
     if stdenv.hostPlatform.isDarwin then
-      "Applications/OpenBudget.app/Contents/Helpers/openbudget"
+      "\"$checkedApp\"/Contents/Helpers/openbudget"
     else
-      "bin/openbudget";
+      "$out/bin/openbudget";
 in
 stdenv.mkDerivation {
   pname = "openbudget-app";
@@ -87,7 +87,7 @@ stdenv.mkDerivation {
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
     mkdir -p $out/Applications $out/bin
     cp -R OpenBudget.app $out/Applications/
-    ln -s $out/${bundledCommand} $out/bin/openbudget
+    ln -s $out/Applications/OpenBudget.app/Contents/Helpers/openbudget $out/bin/openbudget
     makeWrapper $out/Applications/OpenBudget.app/Contents/MacOS/App $out/bin/openbudget-app
   ''
   + lib.optionalString stdenv.hostPlatform.isLinux ''
@@ -110,8 +110,17 @@ stdenv.mkDerivation {
   doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
   installCheckPhase = ''
     runHook preInstallCheck
+  ''
+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
 
-    actualVersion=$($out/bin/openbudget --version)
+    # Check a copy: once the signed app in $out has been run or validated, Nix
+    # hangs for ever before it registers the path.
+    checkedApp=$(mktemp -d)/OpenBudget.app
+    cp -R $out/Applications/OpenBudget.app "$checkedApp"
+  ''
+  + ''
+
+    actualVersion=$(${checkedCommand} --version)
     echo "$actualVersion"
     test "$actualVersion" = "openbudget ${version}"
   ''
@@ -126,7 +135,7 @@ stdenv.mkDerivation {
     status=0
     /usr/bin/codesign --verify --deep --strict --verbose=2 \
       -R '=anchor apple generic and certificate leaf[subject.OU] = "3DM9TGDHP3"' \
-      $out/Applications/OpenBudget.app || status=$?
+      "$checkedApp" || status=$?
     case $status in
       0) echo "codesign: signature is valid" ;;
       126 | 127) echo "codesign: not available in this sandbox, signature not checked" ;;
