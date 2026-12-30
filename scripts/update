@@ -4,7 +4,7 @@
 # The script covers:
 # - Flake inputs (nix flake update → flake.lock)
 # - Prebuilt packages built by this repo's CI (ccase, cargo-clean-all, swift-format, etc.)
-# - Versioned GitHub release packages (agave, codex-cli, deno, godot, kani, mbx, mdt, monochange, ollama, sbpf-linker, solana-verify, surfpool, zed, etc.)
+# - Versioned GitHub release packages (agave, codex-cli, deno, godot, kani, mbx, mdt, monochange, ollama, openbudget, sbpf-linker, solana-verify, surfpool, zed, etc.)
 # - Versioned vendor-manifest packages (antigravity-cli, rive-cli)
 # - Homebrew-cask versioned packages (gpg-suite, nordvpn, zoom)
 # - Rolling URL packages (steam)
@@ -2432,6 +2432,99 @@ def update-sculta [packages_dir: string, dry_run: bool] {
   update-versioned-keyed-hashes "sculta" $file $latest_version $entries $dry_run "hashes"
 }
 
+# OpenBudget builds, signs and notarizes its files after the release is
+# published, so for up to an hour the newest release has none of them. Leave
+# the pin alone until this package's files are all there; a later run picks
+# them up.
+def update-openbudget-package [
+  packages_dir: string,
+  package: string,
+  targets: list<string>,
+  dry_run: bool,
+] {
+  let file = $"($packages_dir)/($package)/package.nix"
+  let content = (open $file --raw)
+  let current_version = (parse-capture $content 'version = "([^"]+)"')
+  if ($current_version | is-empty) {
+    fail $"could not parse version for ($package)"
+  }
+
+  # `releases/latest` never returns a draft or a prerelease.
+  let release = (github-api-get "https://api.github.com/repos/openbudgetfun/openbudget/releases/latest")
+  let tag = $release.tag_name
+  let latest_version = ($tag | str replace --regex '^v' '')
+  if $current_version == $latest_version {
+    log-ok $package $"up to date \(v($current_version)\)"
+    return false
+  }
+
+  let files = ($targets | each {|target|
+    let name = $"($package)-($target)-($tag)"
+    { key: $target, archive: $"($name).tar.gz", checksum: $"($name).sha256" }
+  })
+  let required = ($files | each {|it| [$it.archive $it.checksum] } | flatten)
+  if not (release-has-all-assets $release $required) {
+    log-ok $package $"skipped: ($tag) does not have its files yet \(staying on v($current_version)\)"
+    return false
+  }
+
+  log-update $package $"v($current_version) → v($latest_version)"
+  if $dry_run {
+    return true
+  }
+
+  let base = $"https://github.com/openbudgetfun/openbudget/releases/download/($tag)"
+  mut updated = (replace-version $content $latest_version)
+  for entry in $files {
+    log-sub $"fetching ($package) ($entry.key)..."
+    let hash = (prefetch-sri $"($base)/($entry.archive)")
+
+    # Each line is `<sha256> *<file>`, one for every archive of the target.
+    let published = (
+      http get --raw $"($base)/($entry.checksum)"
+      | into binary
+      | decode utf-8
+      | lines
+      | parse --regex '^(?<sha256>[0-9a-f]{64}) [ *](?<file>.+)$'
+      | where file == $entry.archive
+      | get -o 0.sha256
+      | default ""
+    )
+    if ($published | is-empty) {
+      fail $"($entry.checksum) has no checksum for ($entry.archive)"
+    }
+    let expected = (^nix hash convert --hash-algo sha256 --from base16 --to sri $published | str trim)
+    if $hash != $expected {
+      fail $"($entry.archive) does not match its published checksum"
+    }
+
+    $updated = (replace-key-hash $updated $entry.key $hash)
+  }
+
+  $updated | save -f $file
+  log-ok $package "updated"
+  true
+}
+
+def update-openbudget [packages_dir: string, dry_run: bool] {
+  let targets = [
+    "aarch64-apple-darwin"
+    "x86_64-apple-darwin"
+    "aarch64-unknown-linux-musl"
+    "x86_64-unknown-linux-musl"
+  ]
+  update-openbudget-package $packages_dir "openbudget" $targets $dry_run
+}
+
+def update-openbudget-app [packages_dir: string, dry_run: bool] {
+  let targets = [
+    "aarch64-apple-darwin"
+    "aarch64-unknown-linux-gnu"
+    "x86_64-unknown-linux-gnu"
+  ]
+  update-openbudget-package $packages_dir "openbudget-app" $targets $dry_run
+}
+
 def update-simbox [packages_dir: string, dry_run: bool] {
   let latest_version = (github-latest-tag "leptoskit" "simbox" | str replace --regex '^v' '')
   let file = $"($packages_dir)/simbox/package.nix"
@@ -2581,6 +2674,8 @@ def main [
     { name: "nordvpn", run: {|| update-nordvpn $packages_dir $dry_run } }
     { name: "ollama", run: {|| update-ollama $packages_dir $dry_run } }
     { name: "op", run: {|| update-op $packages_dir $dry_run } }
+    { name: "openbudget", run: {|| update-openbudget $packages_dir $dry_run } }
+    { name: "openbudget-app", run: {|| update-openbudget-app $packages_dir $dry_run } }
     { name: "pina", run: {|| update-pina $packages_dir $dry_run } }
     { name: "pina-amm", run: {|| update-pina-amm $root $packages_dir $dry_run } }
     { name: "pina-curve", run: {|| update-pina-curve $root $packages_dir $dry_run } }

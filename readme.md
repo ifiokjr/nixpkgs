@@ -51,6 +51,8 @@ Additional Nix packages not yet available in [nixpkgs](https://github.com/NixOS/
 | [nordvpn](#nordvpn)                                                                                  | <!-- {~v_nordvpn:"{{ v.nordvpn }}"} -->10.18.1<!-- {/v_nordvpn} -->                                                  | macos                      | NordVPN macOS client                                                                    |
 | [ollama](#ollama)                                                                                    | <!-- {~v_ollama:"{{ v.ollama }}"} -->0.40.26<!-- {/v_ollama} -->                                                     | linux, macos               | Run local LLMs with Ollama via CLI and desktop app                                      |
 | [op](#op)                                                                                            | <!-- {~v_op:"{{ v.op }}"} -->2.44.0-beta.02<!-- {/v_op} -->                                                          | linux, macos               | 1Password CLI beta channel with environment support                                     |
+| [openbudget](#openbudget)                                                                            | <!-- {~v_openbudget:"{{ v.openbudget }}"} -->1.4.0<!-- {/v_openbudget} -->                                           | linux, macos               | OpenBudget from the terminal, and in the AI app you already use                         |
+| [openbudget-app](#openbudget)                                                                        | <!-- {~v_openbudget_app:"{{ v.openbudget_app }}"} -->1.4.0<!-- {/v_openbudget_app} -->                               | linux, macos (arm64)       | OpenBudget desktop app for envelope budgeting, books and tax preparation                |
 | [patrol](#patrol_cli), [patrol-cli](#patrol_cli), [patrol_cli](#patrol_cli)                          | <!-- {~v_patrol_cli:"{{ v.patrol_cli }}"} -->4.7.0<!-- {/v_patrol_cli} -->                                           | linux, macos               | Command-line tool for Patrol, a Flutter-native UI testing framework                     |
 | [pina](#pina)                                                                                        | <!-- {~v_pina:"{{ v.pina }}"} -->0.27.0<!-- {/v_pina} -->                                                            | linux, macos               | CLI for Pina, a performant Solana smart contract framework                              |
 | [pnpm](#pnpm), [pnpm_12](#pnpm), [pnpm-12](#pnpm)                                                    | <!-- {~v_pnpm:"{{ v.pnpm }}"} -->12.31.0<!-- {/v_pnpm} -->                                                           | linux, macos               | Fast, disk-space efficient package manager (default = pnpm_12)                          |
@@ -542,6 +544,29 @@ Ollama for running local LLMs. On macOS this installs `Ollama.app` plus the bund
 - **License:** Proprietary
 - **Source:** <https://developer.1password.com/docs/cli/>
 
+### openbudget
+
+[OpenBudget](https://openbudget.fun) for envelope budgeting, books and tax preparation. Both packages install the files from its GitHub releases:
+
+- `openbudget` is the command: static binaries on Linux, and the signed and notarized binary on macOS.
+- `openbudget-app` is the desktop app. On Linux it runs on GTK 4 from nixpkgs and adds a menu entry. On macOS it installs the signed and notarized `OpenBudget.app` unchanged, for Apple silicon Macs only.
+
+On a Linux desktop with no accessibility service, GTK 4 crashes when the app speaks to a screen reader. NixOS already sets `GTK_A11Y=none` there; on other systems, set it yourself before you start the app.
+
+The app comes with its own copy of the command, so `openbudget-app` alone gives you both. You can also install both packages together: the command from `openbudget` is then the one on your `PATH`.
+
+Nix does not run on Windows, so there is no Windows package here. Get the Windows files from the [releases page](https://github.com/openbudgetfun/openbudget/releases/latest).
+
+```bash
+nix run github:ifiokjr/nixpkgs#openbudget -- --help
+nix run github:ifiokjr/nixpkgs#openbudget-app
+```
+
+- **Binary:** `openbudget`, `openbudget-app`
+- **License:** Apache-2.0
+- **Source:** <https://github.com/openbudgetfun/openbudget>
+- **Homepage:** <https://openbudget.fun>
+
 ### pina
 
 CLI for Pina, a performant Solana smart contract framework. Built from source using `rustPlatform.buildRustPackage`.
@@ -742,7 +767,7 @@ Run the repo updater to check every package for new upstream releases and refres
 
 The script updates:
 
-- GitHub release packages (version + platform hashes, including `herdr`, `ironclaw`, `monostyle`, `op`, `pnpm`, `sbpf-linker`, and `t3code`/`t3code-nightly`)
+- GitHub release packages (version + platform hashes, including `herdr`, `ironclaw`, `monostyle`, `op`, `openbudget`, `openbudget-app`, `pnpm`, `sbpf-linker`, and `t3code`/`t3code-nightly`)
 - Vendor-manifest packages (`rive-cli`, read from `releases.rive.app/cli/latest/manifest.json`)
 - Homebrew-cask packages (`gpg-suite`, `nordvpn`, `zoom`)
 - Rolling URL packages (`steam`)

@@ -39,6 +39,8 @@ v = { command = "./scripts/versions", format = "json", watch = [
 	"packages/nordvpn/package.nix",
 	"packages/ollama/package.nix",
 	"packages/op/package.nix",
+	"packages/openbudget/package.nix",
+	"packages/openbudget-app/package.nix",
 	"packages/patrol_cli/package.nix",
 	"packages/pina/package.nix",
 	"packages/pnpm/package.nix",
