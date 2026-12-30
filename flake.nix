@@ -87,6 +87,8 @@
         nordvpn = pkgs.callPackage ./packages/nordvpn/package.nix { };
         ollama = pkgs.callPackage ./packages/ollama/package.nix { };
         op = pkgs.callPackage ./packages/op/package.nix { };
+        openbudget = pkgs.callPackage ./packages/openbudget/package.nix { };
+        openbudget-app = pkgs.callPackage ./packages/openbudget-app/package.nix { };
         patrol_cli = pkgs.callPackage ./packages/patrol_cli/package.nix { };
         patrol = self.patrol_cli;
         patrol-cli = self.patrol_cli;
