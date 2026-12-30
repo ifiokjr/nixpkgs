@@ -20,9 +20,9 @@ let
   # from upstream's `devenv-static` flake output (using devenv.cachix.org when
   # cached) and attached to this repo's `prebuilt/devenv/<version>` release.
   hashes = {
-    "aarch64-apple-darwin" = lib.fakeHash;
-    "aarch64-unknown-linux-gnu" = lib.fakeHash;
-    "x86_64-unknown-linux-gnu" = lib.fakeHash;
+    "aarch64-apple-darwin" = "sha256-9NOgRNS0dGfxtWtaOtMXce80/cPY6ieWYmU89pExbPQ=";
+    "aarch64-unknown-linux-gnu" = "sha256-xljAuVI30HZHLwhIm6XqluQr0d69iz0a/uEJlc1moFI=";
+    "x86_64-unknown-linux-gnu" = "sha256-EQkKZ8/4beJVNWCRViM8bkbhiCuRWhlfumtCKHzkDdM=";
   };
 in
 stdenv.mkDerivation {
