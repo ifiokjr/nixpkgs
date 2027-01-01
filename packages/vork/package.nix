@@ -11,7 +11,7 @@
 }:
 
 let
-  version = "0.9.9";
+  version = "0.9.11";
 
   platformSuffix =
     {
@@ -22,8 +22,8 @@ let
       or (throw "vork: unsupported platform ${stdenv.hostPlatform.system}");
 
   hashes = {
-    "darwin-arm64" = "sha256-3/mOiK4EgDdY7HO0ZYlcN6cijW9Gtrs0i2ZDwWME7eg=";
-    "linux-x64" = "sha256-u81iS3QFANEhdAqthw3JkIszkj3+4TyauorDooT1ERs=";
+    "darwin-arm64" = "sha256-FBIELNwrIDcIXOYrr1J31XBWh1n77CVFk/oDQN3XrMo=";
+    "linux-x64" = "sha256-oXn6tiySK+ehM4qj8nNLwKWAli9MfoGMSQBSClYjF54=";
   };
 in
 stdenv.mkDerivation {
